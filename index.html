@@ -437,14 +437,10 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
 </div>
 
 <div id="tp-mna" class="tpane">
-  <div class="subtabbar">
-    <button class="stbtn on" onclick="mnaSub(1,this)">⚠️ ไม่ดำเนินการ(หน่วยงานอื่น) <span class="pill" id="mna-sub-cnt-1">0</span></button>
-  </div>
-  <div class="mna-subview on" id="mna-sub1">
   <div class="dbadge" id="db-mna" style="display:none"></div>
-  <div class="wban"><span style="font-size:22px;">⚠️</span><div>
-    <h4>รายการ "ไม่ดำเนินการ(หน่วยงานอื่น)" — ต้องติดตาม</h4>
-    <p>เชื่อมข้อมูลผ่านรหัสลูกค้า → sheet "หน่วยอื่นไม่ดำเนินงาน" | คอลัมน์ "ปรับสรุปการ UPDATE"</p>
+  <div class="wban"><span style="font-size:22px;">📋</span><div>
+    <h4>ข้อมูลหน่วยงานอื่น</h4>
+    <p>รายชื่อจาก sheet "หน่วยอื่นไม่ดำเนินงาน" → เชื่อมรหัสลูกค้ากับ AF (สถานะซ่อม วันที่แต่ละสถานะ ฯลฯ ใช้รูปแบบเดียวกับแท็บภาพรวม) | รายการที่ไม่พบใน AF จะขึ้น "ไม่พบในCT_NotSend"</p>
   </div></div>
   <div class="frow">
     <label>กอง:</label><select id="mna-dept" onchange="mnaDeptChange()"><option value="">ทั้งหมด</option></select>
@@ -453,55 +449,78 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
     <span class="sep">›</span>
     <label>โครงการ:</label><select id="mna-proj" onchange="renMNA()"><option value="">ทั้งหมด</option></select>
     <label>ประเภทสัญญา:</label><select id="mna-ctype" onchange="renMNA()"><option value="">ทั้งหมด</option></select>
-    <label>หมายเหตุ:</label><select id="mna-note" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="has">มีหมายเหตุ</option><option value="none">ไม่มีหมายเหตุ</option></select>
+    <label>การค้ำประกัน:</label><select id="mna-guarantee" onchange="renMNA()"><option value="">ทั้งหมด</option></select>
+    <label>การซ่อม:</label><select id="mna-confirm" onchange="renMNA()"><option value="">ทั้งหมด</option></select>
+    <label>สถานะซ่อมปัจจุบัน:</label><select id="mna-cur" onchange="renMNA()"><option value="">ทั้งหมด</option></select>
+    <label>NEXT_CUSTCARE:</label><select id="mna-next" onchange="renMNA()"><option value="">ทั้งหมด</option></select>
     <label>ปรับสรุปการ UPDATE:</label><select id="mna-upd" onchange="renMNA()"><option value="">ทั้งหมด</option></select>
     <label>ช่วงวันรอจัดหาผู้รับจ้าง:</label><select id="mna-ck09" onchange="renMNA()"><option value="">ทั้งหมด</option></select>
     <label>วันค้างสถานะ:</label><select id="mna-lag" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
     <label>วันค้างสถานะซ่อมหลังสุด:</label><select id="mna-cklag" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="never">ไม่เคยซ่อม</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
     <label>วันที่ค้างสัญญา:</label><select id="mna-cdlag" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
+    <label>วันค้างรับคำร้องแจ้งซ่อม:</label><select id="mna-rqlag" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
     <label>เช็คสถานะซ่อมหลังสุด:</label><select id="mna-ck" onchange="renMNA()"><option value="">ทั้งหมด</option></select>
+    <label>หมายเหตุ:</label><select id="mna-note" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="มีหมายเหตุ">มีหมายเหตุ</option><option value="ไม่มีหมายเหตุ">ไม่มีหมายเหตุ</option></select>
+    <label>เลขที่หนังสือครั้งที่ 1:</label><select id="mna-doc1" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="มี">มี</option><option value="ไม่มี">ไม่มี</option></select>
+    <label>เลขที่หนังสือครั้งที่ 2:</label><select id="mna-doc2" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="มี">มี</option><option value="ไม่มี">ไม่มี</option></select>
     <button class="fbtn fbtn-clr" onclick="mnaClear()">✕ ล้าง</button>
     <span class="fcnt" id="mna-cnt"></span>
   </div>
   <div class="chips-row" id="mna-chips"></div>
-  <!-- KPI cards for NA tab -->
-  <div class="krow k4" id="mnaKRow"></div>
-  <div class="twocol">
-    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">สัดส่วน ปรับสรุปการ UPDATE</div>
+  <div class="krow k5" id="mnaKRow"></div>
+  <div class="cgrid c3">
+    <div class="ccard"><div class="ctit">กอง <span class="chint">— คลิก Bar เพื่อ filter</span></div>
+      <div style="position:relative;height:195px;"><canvas id="cMDept"></canvas></div></div>
+    <div class="ccard"><div class="ctit">สาขา <span class="chint">— คลิก Bar เพื่อ filter</span></div>
+      <div style="position:relative;height:195px;"><canvas id="cMBP"></canvas></div></div>
+    <div class="ccard"><div class="ctit">สถานะดำเนินงาน</div>
+      <div class="acc" id="mna-ref-acc">
+        <div class="acc-hd" onclick="document.getElementById('mna-ref-acc').classList.toggle('open')">
+          <span>📖 อ้างอิง: สถานะปัจจุบัน → สถานะถัดไป</span><span class="acc-arrow">▶</span>
+        </div>
+        <div class="acc-body"><table class="acc-tbl"><thead><tr><th>#</th><th>สถานะปัจจุบัน (update)</th><th>สถานะถัดไป (next_custcare)</th><th>จำนวน</th></tr></thead><tbody id="mna-ref-body"></tbody></table></div>
+      </div>
       <div class="leg" id="mna-pie-leg"></div>
-      <div style="position:relative;height:165px;"><canvas id="cMUpd"></canvas></div></div>
-    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">จำนวนตามสถานะ UPDATE</div>
-      <div class="plist" id="mnaUpdProg"></div></div>
+      <div style="position:relative;height:155px;"><canvas id="cMStat"></canvas></div></div>
+  </div>
+  <div class="cgrid c2a">
+    <div class="ccard"><div class="ctit" style="margin-bottom:10px;">📌 กลุ่มข้อมูลที่เลือก</div>
+      <div id="mnaSelCard"><p style="color:var(--t4);font-size:13px;font-style:italic;">เลือกกอง/สาขา/โครงการ เพื่อดูรายละเอียด</p></div></div>
+    <div class="ccard"><div class="ctit" style="margin-bottom:10px;">🔥 Top 5 สาขา</div>
+      <div id="mnaTop5"></div></div>
   </div>
   <div class="sec">
     <div class="ebar"><span class="elbl">📤 Export:</span>
-      <button class="bex bxl" onclick="exXL('tMNAP','สรุปไม่ดำเนินการ(หน่วยงานอื่น)')">⬇ Excel</button>
-      <button class="bex bpd" onclick="exPDF('tMNAP','สรุปไม่ดำเนินการ(หน่วยงานอื่น)')">⬇ PDF</button></div>
-    <div class="twrap" id="mnapWrap"></div>
+      <button class="bex bxl" onclick="exXL('tMPV','ตารางสรุป(หน่วยงานอื่น)')">⬇ Excel</button>
+      <button class="bex bpd" onclick="exPDF('tMPV','ตารางสรุป(หน่วยงานอื่น)')">⬇ PDF</button></div>
+    <div class="twrap" id="mnaPvWrap"></div>
   </div>
   <div class="sec">
     <div class="ebar"><span class="elbl">📤 Export:</span>
-      <button class="bex bxl" onclick="exXL('tMNA','ไม่ดำเนินการ(หน่วยงานอื่น)')">⬇ Excel</button>
-      <button class="bex bpd" onclick="exPDF('tMNA','ไม่ดำเนินการ(หน่วยงานอื่น)')">⬇ PDF</button></div>
+      <button class="bex bxl" onclick="exXL('tMNA','ข้อมูลหน่วยงานอื่น')">⬇ Excel</button>
+      <button class="bex bpd" onclick="exPDF('tMNA','ข้อมูลหน่วยงานอื่น')">⬇ PDF</button></div>
     <div class="twrap"><table id="tMNA"><thead><tr>
-      <th style="width:36px;">#</th><th class="hw">กอง</th><th class="hw">สาขา</th>
-      <th class="hw">โครงการ</th><th class="hw">บ้านเลขที่</th>
+      <th style="width:36px;">#</th><th>กอง</th><th>สาขา</th><th>โครงการ</th>
+      <th>บ้านเลขที่</th>
       <th class="ht">รหัสลูกค้า</th><th class="ht">ประเภทสัญญา</th>
       <th class="ht">วันที่ทำสัญญา</th><th class="ht" style="color:#B45309;">วันที่ค้างสัญญา</th>
-      <th class="hg">การค้ำประกัน</th><th class="hg">เช็คสถานะซ่อมหลังสุด</th><th class="ho">ปรับสรุปการ UPDATE</th>
+      <th class="ho">การค้ำประกัน</th>
+      <th class="ho">เช็คสถานะซ่อมหลังสุด</th>
+      <th class="hw">การซ่อม</th><th class="ho">ปรับสรุปการ UPDATE</th><th class="hi" style="background:#E0EDFF;">สถานะซ่อมปัจจุบัน</th><th class="hi" style="background:#E0EDFF;">NEXT_CUSTCARE</th>
       <th class="hg">รับคำร้องแจ้งซ่อม</th><th class="hg">สำรวจซ่อม</th>
       <th class="hg">ยืนยันการสำรวจซ่อม</th><th class="hg">ประมาณราคา</th>
       <th class="hg">ตรวจสอบและรับรองราคา</th><th class="hg">อนุมัติสรุปค่าก่อสร้าง</th>
       <th class="hg">รอการจัดจ้าง</th><th class="hg">จัดหาผู้รับจ้าง</th>
-      <th class="hg">ดำเนินการซ่อม</th><th class="hg">ดำเนินการเสร็จสิ้น</th>
-      <th class="hg">ขอเบิกเงินค่าจ้าง</th>
+      <th class="hg">ดำเนินการซ่อม</th><th class="hg" style="background:#EDE9FE;border-left:2px solid #7C3AED;">ดำเนินการเสร็จสิ้น</th>
+      <th class="hg" style="background:#EDE9FE;border-right:2px solid #7C3AED;">ขอเบิกเงินค่าจ้าง</th>
       <th class="ht">วันรอจัดหาผู้รับจ้าง</th><th class="ht">ช่วงวันรอจัดหาผู้รับจ้าง</th>
       <th class="ht" style="color:#DC2626;">วันค้างสถานะ</th><th class="ht" style="color:#B91C1C;">วันค้างสถานะซ่อมหลังสุด</th>
+      <th class="ho">วันค้างรับคำร้องแจ้งซ่อม</th>
       <th class="ho">หมายเหตุ</th>
+      <th class="ht">วันออกหนังสือครั้งที่ 1</th><th class="ho">เลขที่หนังสือครั้งที่ 1</th>
+      <th class="ht">วันออกหนังสือครั้งที่ 2</th><th class="ho">เลขที่หนังสือครั้งที่ 2</th>
     </tr></thead><tbody id="mnaBody"></tbody></table></div>
   </div>
-  </div>
-
 </div>
 
 
@@ -668,7 +687,7 @@ function otherChipCfg(pfx,DeptFn,BPFn,RenFn){return [
 ];}
 const OVNA_CHIP_CFG=[...otherChipCfg('ovna','ovnaDeptChange','ovnaBPChange','renOvNA'),['note','หมายเหตุ','blue','renOvNA']];
 const NA_CHIP_CFG=[...otherChipCfg('na','naDeptChange','naBPChange','renNA'),['note','หมายเหตุ','blue','renNA',v=>v==='has'?'มีหมายเหตุ':'ไม่มีหมายเหตุ']];
-const MNA_CHIP_CFG=[...otherChipCfg('mna','mnaDeptChange','mnaBPChange','renMNA'),['note','หมายเหตุ','blue','renMNA',v=>v==='has'?'มีหมายเหตุ':'ไม่มีหมายเหตุ']];
+const MNA_CHIP_CFG=OV_CHIP_CFG.map(([s,l,c,f,m])=>[s,l,c,f.replace('renOv','renMNA').replace('ovDeptChange','mnaDeptChange').replace('ovBPChange','mnaBPChange'),m]);
 function chipClear(id,fn){setV(id,'');window[fn]();}
 function renderChips(pfx,cfg,containerId,extra){
   const parts=[];
@@ -1247,64 +1266,110 @@ function naKpiClick(k){
 }
 
 function mnaBase(){return MNA;}
+let mnaStatFilter='';
+
 function mnaFiltered(){
-  const d=getV('mna-dept'),b=getV('mna-bp'),p=getV('mna-proj'),u=getV('mna-upd'),ct=getV('mna-ctype');
+  const d=getV('mna-dept'),b=getV('mna-bp'),p=getV('mna-proj'),ct=getV('mna-ctype');
+  const g=getV('mna-guarantee'),cf=getV('mna-confirm'),cur=getV('mna-cur'),upd=getV('mna-upd');
   const ck9=getV('mna-ck09'),lag=getV('mna-lag'),ck=getV('mna-ck'),cklag=getV('mna-cklag'),note=getV('mna-note');
-  return mnaBase().filter(x=>inLagRangeStrict(contractDateLagDays(x),getV('mna-cdlag'))&&(!d||x.dept===d)&&(!b||x.bp===b)&&(!p||x.proj===p)&&(!ct||x.contract_type===ct)&&(!u||x.update===u)&&(!ck9||x.ck_aging09===ck9)&&inLagRangeStrict(statusLagDays(x),lag)&&(!ck||ckStatus(x)===ck)&&inCkLagRange(ckLagValue(x),cklag)&&(!note||(note==='has'?Boolean(x.note):!x.note)));
+  return mnaBase().filter(x=>inLagRangeStrict(contractDateLagDays(x),getV('mna-cdlag'))&&inLagRangeStrict(reqLagDays(x),getV('mna-rqlag'))&&(!d||x.dept===d)&&(!b||x.bp===b)&&(!p||x.proj===p)&&(!ct||x.contract_type===ct)&&(!mnaStatFilter||x.status===mnaStatFilter)&&(!g||x.guarantee===g)&&(!cf||x.confirm_flag===cf)&&(!cur||(cur===DONE_MERGED?(x.update==='ดำเนินการเสร็จสิ้น'||x.update==='ขอเบิกเงินค่าจ้าง'):curStage(x)===cur))&&(!upd||x.update===upd)&&(!ck9||x.ck_aging09===ck9)&&inLagRangeStrict(statusLagDays(x),lag)&&(!ck||ckStatus(x)===ck)&&inCkLagRange(ckLagValue(x),cklag)&&(!note||(note==='มีหมายเหตุ'?Boolean(x.note):!x.note))&&(!getV('mna-next')||x.next_custcare===getV('mna-next'))&&(!getV('mna-doc1')||(getV('mna-doc1')==='มี'?Boolean(x.doc_no1):!x.doc_no1))&&(!getV('mna-doc2')||(getV('mna-doc2')==='มี'?Boolean(x.doc_no2):!x.doc_no2)));
 }
 function mnaDeptChange(){
-  const d=getV('mna-dept'),base=d?mnaBase().filter(x=>x.dept===d):mnaBase();
+  const d=getV('mna-dept');
+  const base=d?mnaBase().filter(x=>x.dept===d):mnaBase();
   updSel('mna-bp',uniq(base,'bp'),'');
   updSel('mna-proj',uniq(base,'proj'),'');
-  updSel('mna-upd',uniq(base,'update'),'');updSel('mna-ck09',uniq(base,'ck_aging09').filter(Boolean),'');
   renMNA();
 }
 function mnaBPChange(){
-  const d=getV('mna-dept'),b=getV('mna-bp'),base=mnaBase().filter(x=>(!d||x.dept===d)&&(!b||x.bp===b));
+  const d=getV('mna-dept'),b=getV('mna-bp');
+  const base=mnaBase().filter(x=>(!d||x.dept===d)&&(!b||x.bp===b));
   updSel('mna-proj',uniq(base,'proj'),'');
-  updSel('mna-upd',uniq(base,'update'),'');updSel('mna-ck09',uniq(base,'ck_aging09').filter(Boolean),'');
   renMNA();
 }
-function mnaClear(){setV('mna-cdlag','');
-  ['mna-dept','mna-bp','mna-proj','mna-ctype','mna-upd','mna-ck09','mna-lag','mna-ck','mna-cklag','mna-note'].forEach(id=>setV(id,''));
-  const nb=mnaBase();
-  updSel('mna-bp',uniq(nb,'bp'),'');updSel('mna-proj',uniq(nb,'proj'),'');
-  updSel('mna-upd',uniq(nb,'update'),'');updSel('mna-ck09',uniq(nb,'ck_aging09').filter(Boolean),'');
+function mnaClear(){setV('mna-cdlag','');setV('mna-rqlag','');setV('mna-doc1','');setV('mna-doc2','');setV('mna-next','');
+  setV('mna-dept','');setV('mna-bp','');setV('mna-proj','');setV('mna-ctype','');
+  setV('mna-guarantee','');setV('mna-confirm','');setV('mna-cur','');setV('mna-upd','');
+  setV('mna-ck09','');setV('mna-lag','');setV('mna-ck','');setV('mna-cklag','');setV('mna-note','');
+  mnaStatFilter='';
+  updSel('mna-bp',uniq(mnaBase(),'bp'),'');
+  updSel('mna-proj',uniq(mnaBase(),'proj'),'');
   renMNA();
 }
+function mnaKpiClick(stat,fld){
+  if(fld==='update'){
+    setV('mna-cur',getV('mna-cur')===stat?'':stat);
+  }else{
+    mnaStatFilter=(mnaStatFilter===stat)?'':stat;
+  }
+  renMNA();
+}
+function mnaStatClear(){mnaStatFilter='';renMNA();}
 function renMNA(){
   const f=mnaFiltered();
+  const d=getV('mna-dept'),b=getV('mna-bp'),p=getV('mna-proj');
+  document.getElementById('mna-cnt').textContent=`${f.length.toLocaleString()} รายการ`;
+  document.getElementById('tb-mna').textContent=mnaBase().length.toLocaleString();
+  renderChips('mna',MNA_CHIP_CFG,'mna-chips',mnaStatFilter?`<span class="chip chip-red">สถานะ: ${mnaStatFilter}<span class="chip-x" onclick="chipClear('','mnaStatClear')">✕</span></span>`:'');
+  // KPI
   const t=f.length||1;
-  document.getElementById('mna-cnt').textContent=`แสดง ${f.length} รายการ`;
-  document.getElementById('tb-mna').textContent=mnaBase().length;
-  renderChips('mna',MNA_CHIP_CFG,'mna-chips');
-  // KPI cards — grouped by dept, clickable
+  const ks=[
+    {i:'📋',l:'รายการทั้งหมด',s:'',fld:'',v:f.length,p:'สัญญา',c:'#1D5BD8'},
+    {i:'⚠️',l:'ไม่ดำเนินการ',s:'ไม่ดำเนินการ',fld:'status',v:f.filter(x=>x.status==='ไม่ดำเนินการ').length,p:`${(f.filter(x=>x.status==='ไม่ดำเนินการ').length/t*100).toFixed(1)}% ⚠`,c:'#DC2626'},
+    {i:'🔧',l:'ดำเนินการซ่อม',s:'ดำเนินการซ่อม',fld:'update',v:f.filter(x=>x.update==='ดำเนินการซ่อม').length,p:`${(f.filter(x=>x.update==='ดำเนินการซ่อม').length/t*100).toFixed(1)}%`,c:'#059669'},
+    {i:'📦',l:'รอการจัดจ้าง',s:'รอการจัดจ้าง',fld:'update',v:f.filter(x=>x.update==='รอการจัดจ้าง').length,p:`${(f.filter(x=>x.update==='รอการจัดจ้าง').length/t*100).toFixed(1)}%`,c:'#D97706'},
+    {i:'🏁',l:'เสร็จสิ้น (รวม)',s:DONE_MERGED,fld:'update',v:f.filter(x=>x.update==='ดำเนินการเสร็จสิ้น'||x.update==='ขอเบิกเงินค่าจ้าง').length,p:`${(f.filter(x=>x.update==='ดำเนินการเสร็จสิ้น'||x.update==='ขอเบิกเงินค่าจ้าง').length/t*100).toFixed(1)}%`,c:'#7C3AED'},
+  ];
+  document.getElementById('mnaKRow').innerHTML=ks.map(k=>{
+    const isSel=k.fld==='status'?mnaStatFilter===k.s:(k.fld==='update'?getV('mna-cur')===k.s:false);
+    return`
+    <div class="kcard ${k.s&&isSel?'sel':''} ${!k.s?'no-click':''}" style="--kc:${k.c}"
+      onclick="${k.s?`mnaKpiClick('${k.s}','${k.fld}')`:''}" title="${k.s?'คลิกเพื่อ filter':'ทั้งหมด'}">
+      <div class="khead"><div class="kicon">${k.i}</div><div class="klbl">${k.l}</div></div>
+      <div class="kval">${k.v.toLocaleString()}</div><div class="ksub">${k.p}</div>
+    </div>`;
+  }).join('');
+  // Bar charts
   const deps=['มบ.','ตบ.1','ตบ.2'];
-  document.getElementById('mnaKRow').innerHTML=[
-    {i:'⚠️',l:'ทั้งหมด',v:f.length,p:'รายการ',c:'#DC2626',k:'all'},
-    ...deps.map(d=>{const c=f.filter(x=>x.dept===d).length;
-      return{i:'🏢',l:`กอง ${d}`,v:c,p:`${(c/t*100).toFixed(1)}%`,c:DC[d],k:d};})
-  ].map(k=>`<div class="kcard ${getV('mna-dept')===k.k&&k.k!=='all'?'sel':''}" style="--kc:${k.c}"
-    onclick="mnaKpiClick('${k.k}')">
-    <div class="khead"><div class="kicon">${k.i}</div><div class="klbl">${k.l}</div></div>
-    <div class="kval">${k.v.toLocaleString()}</div><div class="ksub">${k.p}</div>
-  </div>`).join('');
-  // Pie & progress — based on filtered data
-  const updCnt=cb(f,'update');
-  const sorted=Object.entries(updCnt).sort((a,b)=>b[1]-a[1]);
-  const total=f.length||1;
-  const labs=sorted.map(s=>s[0]),vals=sorted.map(s=>s[1]),cols=sorted.map(s=>UC[s[0]]||'#888');
-  CH.mnaUpd.data.labels=labs;CH.mnaUpd.data.datasets[0].data=vals;CH.mnaUpd.data.datasets[0].backgroundColor=cols;CH.mnaUpd.update();
-  document.getElementById('mna-pie-leg').innerHTML=sorted.map(([u,c])=>
-    `<span class="li"><span class="ld" style="background:${UC[u]||'#888'}"></span>${u} ${c}</span>`).join('');
-  document.getElementById('mnaUpdProg').innerHTML=sorted.map(([u,c])=>`
-    <div class="pi"><span class="plbl">${u}</span>
-    <div class="pbg"><div class="pf" style="width:${(c/total*100).toFixed(0)}%;background:${UC[u]||'#888'};"></div></div>
-    <span class="pc">${c}</span></div>`).join('');
-  // Table
+  const bps=uniq(mnaBase(),'bp');
+  CH.mdept.data.datasets[0].data=deps.map(x=>f.filter(r=>r.dept===x).length);
+  CH.mdept.data.datasets[0].backgroundColor=deps.map(x=>(!d||d===x)?DC[x]+'CC':DC[x]+'2A');
+  CH.mdept.update('none');
+  CH.mbp.data.labels=bps.map(x=>x.replace('สคล.สาขา','').replace('สคจ.',''));
+  CH.mbp.data.datasets[0].data=bps.map(x=>f.filter(r=>r.bp===x).length);
+  CH.mbp.data.datasets[0].backgroundColor=bps.map(x=>(!b||b===x)?'#3B82F699':'#3B82F622');
+  CH.mbp.update('none');
+  // Pie
+  CH.mst.data.datasets[0].data=STAGES12.map(s=>f.filter(r=>curStage(r)===s).length);
+  CH.mst.update();
+  document.getElementById('mna-pie-leg').innerHTML=STAGES12.map(s=>{
+    const c=f.filter(r=>curStage(r)===s).length;
+    return c?`<span class="li"><span class="ld" style="background:${STAGE_COLORS[s]}"></span>${s} ${c}</span>`:'';
+  }).join('');
+  // Selection card
+  const lines=[];
+  if(d)lines.push(`กอง: <strong>${d}</strong>`);
+  if(b)lines.push(`สาขา: <strong>${b}</strong>`);
+  if(p)lines.push(`โครงการ: <strong>${p}</strong>`);
+  if(mnaStatFilter)lines.push(`สถานะ: <strong>${mnaStatFilter}</strong>`);
+  const topStat=Object.entries(cb(f,'status')).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  let h=lines.length?`<div style="margin-bottom:10px;font-size:14px;color:var(--t2);">${lines.join(' | ')}<br><span style="color:var(--t4);font-size:12px;">${f.length.toLocaleString()} รายการ</span></div>`:'';
+  h+=topStat.map(([s,c])=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #EBF2FA;">
+    <span class="badge ${SB[s]||'bgy'}">${s}</span><strong style="font-size:14px;">${c}</strong></div>`).join('');
+  document.getElementById('mnaSelCard').innerHTML=h||'<p style="color:var(--t4);font-style:italic;">เลือกข้อมูลเพื่อดูรายละเอียด</p>';
+  // Top5
+  const t5=Object.entries(cb(f,'bp')).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const mx=t5[0]?t5[0][1]:1;
+  document.getElementById('mnaTop5').innerHTML=t5.map(([bp,c],i)=>`
+    <div class="t5i"><span class="t5r">${i+1}</span>
+    <div class="t5inf"><div class="t5n">${bp}</div>
+    <div class="t5bg"><div class="t5f" style="width:${Math.round(c/mx*100)}%"></div></div></div>
+    <span class="t5c">${c}</span></div>`).join('');
+  // Overview Table
   document.getElementById('mnaBody').innerHTML=f.map((x,i)=>`<tr>
     <td style="color:var(--t4);font-size:12px;">${i+1}</td>
-    <td>${x.dept}</td><td style="font-size:13px;">${x.bp}</td>
+    <td>${x.dept}</td>
+    <td style="font-size:13px;">${x.bp}</td>
     <td style="font-size:12px;max-width:185px;white-space:normal;line-height:1.5;">${x.proj}</td>
     <td>${x.house||'—'}</td>
     <td style="font-size:12px;">${x.cust||'—'}</td>
@@ -1313,7 +1378,10 @@ function renMNA(){
     ${conDateLagTd(x)}
     <td><span class="badge ${GB[x.guarantee]||'bgy'}">${x.guarantee||'—'}</span></td>
     <td style="font-size:12px;">${ckStatus(x)||'—'}</td>
-    <td><span class="badge ${UB[x.update]||'bgy'}">${x.update||'—'}</span></td>
+    <td><span class="badge ${CFB[x.confirm_flag]||'bgy'}">${x.confirm_flag||'—'}</span></td>
+    <td style="font-size:12px;">${updSummary(x)||'—'}</td>
+    <td><span class="badge ${SB[curStage(x)]||'bgy'}" style="border:1px solid #B4D2F5;">${curStage(x)}</span></td>
+    <td><span class="badge ${SB[x.next_custcare]||'bgy'}" style="border:1px solid #B4D2F5;">${x.next_custcare||'—'}</span></td>
     <td style="font-size:12px;white-space:nowrap;">${dCell(x,1)}</td>
     <td style="font-size:12px;white-space:nowrap;">${dCell(x,2)}</td>
     <td style="font-size:12px;white-space:nowrap;">${dCell(x,3)}</td>
@@ -1327,49 +1395,42 @@ function renMNA(){
     <td style="font-size:12px;white-space:nowrap;background:#F5F3FF;border-right:2px solid #DDD6FE;">${dCell(x,11)}</td>
     <td style="text-align:right;font-weight:600;">${x.aging09||'—'}</td>
     <td><span class="badge ${x.ck_aging09?'brd':'bgy'}">${x.ck_aging09||'—'}</span></td>
-    <td style="text-align:right;font-weight:700;color:${statusLagDays(x)>30?'#DC2626':statusLagDays(x)>14?'#D97706':statusLagDays(x)!==null?'#059669':'var(--t4)'}">${statusLagDays(x)!==null?statusLagDays(x):'—'}</td>${ckLagTd(x)}
+    <td style="text-align:right;font-weight:700;color:${statusLagDays(x)>30?'#DC2626':statusLagDays(x)>14?'#D97706':statusLagDays(x)!==null?'#059669':'var(--t4)'}">${statusLagDays(x)!==null?statusLagDays(x):'—'}</td>${ckLagTd(x)}${reqLagTd(x)}
     <td style="font-size:12px;max-width:180px;white-space:normal;vertical-align:top;">${x.note||'—'}</td>
+    <td style="font-size:12px;white-space:nowrap;">${x.send_date1||'—'}</td>
+    <td style="font-size:12px;white-space:nowrap;">${x.doc_no1||'—'}</td>
+    <td style="font-size:12px;white-space:nowrap;">${x.send_date2||'—'}</td>
+    <td style="font-size:12px;white-space:nowrap;">${x.doc_no2||'—'}</td>
     </tr>`).join('');
-  // NP summary table (สรุปไม่ดำเนินการ) — uses same filtered data
-  const npDeps=[...new Set(f.map(x=>x.dept))].sort();
-  const uc=['hw','ho','','hg','hp','ht'];
-  let npH=`<table id="tMNAP"><thead><tr><th>กอง</th><th>สาขา</th>`;
-  UU.forEach((u,i)=>npH+=`<th class="${uc[i]||''}" style="text-align:right;font-size:11px;">${u}</th>`);
-  npH+=`<th style="text-align:right;background:#C8D9F5;color:#0F2B6F;">รวม</th></tr></thead><tbody>`;
-  npDeps.forEach(dep=>{
+  // Pivot summary table (ตารางสรุป) — uses same filtered data — 11 สถานะ ตรงกับ d01-d11 (CUSTCARE_STATUS_NAME) + คอลัมน์ "ไม่ดำเนินการ" (ผลรวมของคอลัมน์ = รวม เสมอ)
+  const pvDeps=[...new Set(f.map(x=>x.dept))].sort();
+  let pvRow1=`<th rowspan="2">กอง</th><th rowspan="2">สาขา</th>`,pvRow2='';
+  STAGES12.forEach((s,si)=>{
+    if(si===9){pvRow1+=`<th colspan="2" style="text-align:center;background:#EDE9FE;color:#5B21B6;">เสร็จสิ้น (รวม)</th>`;pvRow2+=`<th style="text-align:right;font-size:11px;background:#F5F3FF;">${s}</th>`;}
+    else if(si===10){pvRow2+=`<th style="text-align:right;font-size:11px;background:#F5F3FF;">${s}</th>`;}
+    else{pvRow1+=`<th rowspan="2" style="text-align:right;font-size:11px;">${s}</th>`;}
+  });
+  pvRow1+=`<th rowspan="2" style="text-align:right;background:#C8D9F5;color:#0F2B6F;">รวม</th>`;
+  let pvH=`<table id="tMPV"><thead><tr>${pvRow1}</tr><tr>${pvRow2}</tr></thead><tbody>`;
+  pvDeps.forEach(dep=>{
     const dr=f.filter(r=>r.dept===dep),bs=uniq(dr,'bp');
     bs.forEach((bp,bi)=>{
       const br=dr.filter(r=>r.bp===bp);
-      npH+=`<tr><td>${bi===0?dep:''}</td><td style="font-size:13px;">${bp}</td>`;
-      UU.forEach(u=>{const c=br.filter(r=>r.update===u).length;npH+=`<td class="num">${c||'<span class="z">—</span>'}</td>`;});
-      npH+=`<td class="num"><strong>${br.length}</strong></td></tr>`;
+      pvH+=`<tr><td>${bi===0?dep:''}</td><td style="font-size:13px;">${bp}</td>`;
+      STAGES12.forEach(s=>{const c=br.filter(r=>curStage(r)===s).length;
+        pvH+=`<td class="num">${c||'<span class="z">—</span>'}</td>`;});
+      pvH+=`<td class="num"><strong>${br.length}</strong></td></tr>`;
     });
-    npH+=`<tr class="sub"><td colspan="2">รวม ${dep}</td>`;
-    UU.forEach(u=>{const c=dr.filter(r=>r.update===u).length;npH+=`<td class="num">${c||'—'}</td>`;});
-    npH+=`<td class="num"><strong>${dr.length}</strong></td></tr>`;
+    pvH+=`<tr class="sub"><td colspan="2">รวม ${dep}</td>`;
+    STAGES12.forEach(s=>{const c=dr.filter(r=>curStage(r)===s).length;pvH+=`<td class="num">${c||'—'}</td>`;});
+    pvH+=`<td class="num"><strong>${dr.length}</strong></td></tr>`;
   });
-  npH+=`<tr class="grand"><td colspan="2">ผลรวมทั้งหมด</td>`;
-  UU.forEach(u=>{const c=f.filter(r=>r.update===u).length;npH+=`<td class="num"><strong>${c||'—'}</strong></td>`;});
-  npH+=`<td class="num"><strong>${f.length}</strong></td></tr></tbody></table>`;
-  document.getElementById('mnapWrap').innerHTML=npH;
+  pvH+=`<tr class="grand"><td colspan="2">ผลรวมทั้งหมด</td>`;
+  STAGES12.forEach(s=>{const c=f.filter(r=>curStage(r)===s).length;pvH+=`<td class="num"><strong>${c||'—'}</strong></td>`;});
+  pvH+=`<td class="num"><strong>${f.length}</strong></td></tr></tbody></table>`;
+  document.getElementById('mnaPvWrap').innerHTML=pvH;
 }
 
-// ── Sub-tab switcher หน่วยงานอื่น (แท็บ 3: ไม่ดำเนินการ / ดำเนินการเสร็จสิ้น / ประสงค์ขอส่วนลด) ──
-function mnaSub(n,btn){
-  document.querySelectorAll('.mna-subview').forEach(v=>v.classList.remove('on'));
-  btn.closest('.subtabbar').querySelectorAll('.stbtn').forEach(b=>b.classList.remove('on'));
-  document.getElementById('mna-sub'+n).classList.add('on');btn.classList.add('on');
-}
-function mnaSubCounts(){
-  document.getElementById('mna-sub-cnt-1').textContent=mnaBase().length;
-  document.getElementById('tb-mna').textContent=(mnaBase().length).toLocaleString();
-}
-
-function mnaKpiClick(k){
-  if(k==='all'){setV('mna-dept','');updSel('mna-bp',uniq(mnaBase(),'bp'),'');updSel('mna-proj',uniq(mnaBase(),'proj'),'');}
-  else{setV('mna-dept',k);mnaDeptChange();return;}
-  renMNA();
-}
 
 // ════════════════════════════════
 // NP PIVOT
@@ -1491,14 +1552,31 @@ function initCharts(){
         const cur=getV('ovna-upd');
         setV('ovna-upd',cur===u?'':u);renOvNA();
       },onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
-  CH.mnaUpd=new Chart(document.getElementById('cMUpd'),{type:'doughnut',
-    data:{labels:[],datasets:[{data:[],backgroundColor:[],borderWidth:2,borderColor:'#fff'}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},animation:{duration:300},
+  const mbps=uniq(MNA,'bp');
+  CH.mdept=new Chart(document.getElementById('cMDept'),{type:'bar',
+    data:{labels:deps,datasets:[{data:deps.map(d=>MNA.filter(x=>x.dept===d).length),
+      backgroundColor:deps.map(d=>DC[d]+'CC'),borderWidth:0,borderRadius:7}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.parsed.y} รายการ`}}},
+      scales:{x:{ticks:{color:tc,font:{size:13,family:'Sarabun'}},grid:{color:gc}},y:{ticks:{color:ty,font:{size:11}},grid:{color:gc}}},
+      onClick(e,els){if(!els.length)return;setV('mna-dept',deps[els[0].index]);mnaDeptChange();},
+      onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
+  CH.mbp=new Chart(document.getElementById('cMBP'),{type:'bar',
+    data:{labels:mbps.map(b=>b.replace('สคล.สาขา','').replace('สคจ.','')),
+      datasets:[{data:mbps.map(b=>MNA.filter(x=>x.bp===b).length),backgroundColor:'#3B82F699',borderWidth:0,borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.parsed.y} รายการ`}}},
+      scales:{x:{ticks:{color:tc,font:{size:11,family:'Sarabun'}},grid:{color:gc}},y:{ticks:{color:ty,font:{size:11}},grid:{color:gc}}},
+      onClick(e,els){if(!els.length)return;setV('mna-bp',mbps[els[0].index]);mnaBPChange();},
+      onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
+  CH.mst=new Chart(document.getElementById('cMStat'),{type:'doughnut',
+    data:{labels:STAGES12,datasets:[{data:STAGES12.map(s=>MNA.filter(x=>curStage(x)===s).length),
+      backgroundColor:STAGES12.map(s=>STAGE_COLORS[s]),borderWidth:2,borderColor:'#fff'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},animation:{duration:350},
       onClick(e,els){
         if(!els.length)return;
-        const u=CH.mnaUpd.data.labels[els[0].index];
-        const cur=getV('mna-upd');
-        setV('mna-upd',cur===u?'':u);renMNA();
+        const s=CH.mst.data.labels[els[0].index];
+        setV('mna-cur',getV('mna-cur')===s?'':s);renMNA();
       },onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
 }
 
@@ -1506,7 +1584,7 @@ function initCharts(){
 // INIT DROPDOWNS
 // ════════════════════════════════
 // ตารางอ้างอิง สถานะปัจจุบัน -> สถานะถัดไป (คำนวณสดจาก AF ทั้งหมด ไม่ผูก filter)
-function renRefTable(){
+function renRefTableFor(AF,bodyId){
   const rows=STAGES11.map((s,i)=>{
     const recs=AF.filter(x=>x.update===s);
     const next=recs.length?recs[0].status:'';
@@ -1515,8 +1593,9 @@ function renRefTable(){
   });
   const naRecs=AF.filter(x=>!STAGES11.includes(x.update));
   rows.push(`<tr style="background:#FEF2F2;"><td>12</td><td>ไม่ดำเนินการ</td><td><span style="color:var(--t4);">(หลากหลาย ดูคอลัมน์ "ปรับสรุปการ UPDATE")</span></td><td style="text-align:right;">${naRecs.length}</td></tr>`);
-  document.getElementById('ov-ref-body').innerHTML=rows.join('');
+  document.getElementById(bodyId).innerHTML=rows.join('');
 }
+function renRefTable(){renRefTableFor(AF,'ov-ref-body');renRefTableFor(MNA,'mna-ref-body');}
 function initDDs(){
   document.getElementById('tsPill').textContent=updateBannerText();
   updSel('ov-dept',uniq(AF,'dept'),'');updSel('ov-bp',uniq(AF,'bp'),'');updSel('ov-proj',uniq(AF,'proj'),'');
@@ -1535,9 +1614,13 @@ function initDDs(){
   updSel('ovna-proj',uniq(ob,'proj'),'');updSel('ovna-ctype',uniq(ob,'contract_type').filter(Boolean),'');updSel('ovna-upd',uniq(ob,'update'),'');updSel('ovna-ck09',uniq(ob,'ck_aging09').filter(Boolean),'');
   updSel('ovna-ck',uniq(ob,'ck_custcare_st_grp').filter(Boolean),'');
   const mnb=mnaBase();
-  updSel('mna-dept',uniq(mnb,'dept'),'');updSel('mna-bp',uniq(mnb,'bp'),'');
-  updSel('mna-proj',uniq(mnb,'proj'),'');updSel('mna-ctype',uniq(mnb,'contract_type').filter(Boolean),'');updSel('mna-upd',uniq(mnb,'update'),'');updSel('mna-ck09',uniq(mnb,'ck_aging09').filter(Boolean),'');
-  updSel('mna-ck',[...new Set(mnb.map(ckStatus).filter(Boolean))].sort(),'');
+  updSel('mna-dept',uniq(mnb,'dept'),'');updSel('mna-bp',uniq(mnb,'bp'),'');updSel('mna-proj',uniq(mnb,'proj'),'');
+  updSel('mna-ctype',uniq(mnb,'contract_type').filter(Boolean),'');
+  updSel('mna-guarantee',uniq(mnb,'guarantee').filter(Boolean),'');updSel('mna-confirm',uniq(mnb,'confirm_flag').filter(Boolean),'');
+  updSel('mna-cur',STAGES12,'');updSel('mna-next',uniq(mnb,'next_custcare').filter(Boolean),'');
+  {const opt=document.createElement('option');opt.value=DONE_MERGED;opt.textContent=DONE_MERGED;document.getElementById('mna-cur').appendChild(opt);}
+  updSel('mna-upd',[...new Set(mnb.map(updSummary).filter(Boolean))].sort(),'');
+  updSel('mna-ck09',uniq(mnb,'ck_aging09').filter(Boolean),'');updSel('mna-ck',[...new Set(mnb.map(ckStatus).filter(Boolean))].sort(),'');
 }
 
 function sw(id,btn){
@@ -1589,7 +1672,7 @@ function exPDF(id,title){
 function ds(){const n=new Date();return `${n.getDate()}-${n.getMonth()+1}-${n.getFullYear()-543}`;}
 
 // Boot
-initCharts();initDDs();renRefTable();renOv();renOvNA();renNA();renMNA();naSubCounts();mnaSubCounts();
+initCharts();initDDs();renRefTable();renOv();renOvNA();renNA();renMNA();naSubCounts();
 
 // ═══════════════════════════════════════════════
 // ช่วงวันค้างกำหนดเอง — คลิกหัวคอลัมน์ → ใส่ จาก/ถึง กี่วัน (ทุก tab ที่มี filter วันค้าง)
@@ -1605,6 +1688,7 @@ const LAG_HEADS=[
 ,['tOvNA','วันที่ค้างสัญญา','ovna-cdlag']
 ,['tNA','วันที่ค้างสัญญา','na-cdlag']
 ,['tMNA','วันที่ค้างสัญญา','mna-cdlag']
+,['tMNA','วันค้างรับคำร้องแจ้งซ่อม','mna-rqlag']
 ];
 const LAG_PRESET_RANGE={'1-30':[0,30],'31-60':[31,60],'61-90':[61,90],'90+':[91,'']};
 function lagInitHeads(){
