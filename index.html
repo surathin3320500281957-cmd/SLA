@@ -272,6 +272,13 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
     <div class="ccard"><div class="ctit" style="margin-bottom:10px;">🔥 Top 5 สาขา</div>
       <div id="top5"></div></div>
   </div>
+  <div class="twocol">
+    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">สัดส่วน ปรับสรุปการ UPDATE <span class="chint">— เฉพาะ "ไม่ดำเนินการ" | คลิกเพื่อ filter</span></div>
+      <div class="leg" id="ov-upd-leg"></div>
+      <div style="position:relative;height:165px;"><canvas id="cOvUpd"></canvas></div></div>
+    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">จำนวนตามสถานะ UPDATE <span class="chint">— เฉพาะ "ไม่ดำเนินการ"</span></div>
+      <div class="plist" id="ovUpdProg"></div></div>
+  </div>
   <div class="sec">
     <div class="ebar"><span class="elbl">📤 Export:</span>
       <button class="bex bxl" onclick="exXL('tPV','ตารางสรุป')">⬇ Excel</button>
@@ -488,6 +495,13 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
       <div id="mnaSelCard"><p style="color:var(--t4);font-size:13px;font-style:italic;">เลือกกอง/สาขา/โครงการ เพื่อดูรายละเอียด</p></div></div>
     <div class="ccard"><div class="ctit" style="margin-bottom:10px;">🔥 Top 5 สาขา</div>
       <div id="mnaTop5"></div></div>
+  </div>
+  <div class="twocol">
+    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">สัดส่วน ปรับสรุปการ UPDATE <span class="chint">— เฉพาะ "ไม่ดำเนินการ" | คลิกเพื่อ filter</span></div>
+      <div class="leg" id="mna-upd-leg"></div>
+      <div style="position:relative;height:165px;"><canvas id="cMnaUpd"></canvas></div></div>
+    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">จำนวนตามสถานะ UPDATE <span class="chint">— เฉพาะ "ไม่ดำเนินการ"</span></div>
+      <div class="plist" id="mnaUpdProg"></div></div>
   </div>
   <div class="sec">
     <div class="ebar"><span class="elbl">📤 Export:</span>
@@ -823,6 +837,18 @@ function inLagRange(days_lag,range){
 // OVERVIEW
 // ════════════════════════════════
 // ov-stat: filter by status card click
+function renNoActUpd(f,p,chart){
+  const na=f.filter(x=>curStage(x)==='ไม่ดำเนินการ'&&updSummary(x));
+  const cnt=cb(na,'update'),sorted=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),tot=na.length||1;
+  chart.data.labels=sorted.map(s=>s[0]);chart.data.datasets[0].data=sorted.map(s=>s[1]);
+  chart.data.datasets[0].backgroundColor=sorted.map(s=>UC[s[0]]||'#888');chart.update();
+  const empty='<span style="color:var(--t4);font-size:13px;font-style:italic;">ไม่มีรายการ "ไม่ดำเนินการ" ในชุดที่เลือก</span>';
+  document.getElementById(p+'-upd-leg').innerHTML=sorted.map(([u,c])=>`<span class="li"><span class="ld" style="background:${UC[u]||'#888'}"></span>${u} ${c}</span>`).join('')||empty;
+  document.getElementById(p+'UpdProg').innerHTML=sorted.map(([u,c])=>`
+    <div class="pi"><span class="plbl">${u}</span>
+    <div class="pbg"><div class="pf" style="width:${(c/tot*100).toFixed(0)}%;background:${UC[u]||'#888'};"></div></div>
+    <span class="pc">${c}</span></div>`).join('')||empty;
+}
 let ovStatFilter='';
 
 function ovFiltered(){
@@ -986,6 +1012,7 @@ function renOv(){
   STAGES12.forEach(s=>{const c=f.filter(r=>curStage(r)===s).length;pvH+=`<td class="num"><strong>${c||'—'}</strong></td>`;});
   pvH+=`<td class="num"><strong>${f.length}</strong></td></tr></tbody></table>`;
   document.getElementById('pvWrap').innerHTML=pvH;
+  renNoActUpd(f,'ov',CH.ovupd);
 }
 
 // ════════════════════════════════
@@ -1429,6 +1456,7 @@ function renMNA(){
   STAGES12.forEach(s=>{const c=f.filter(r=>curStage(r)===s).length;pvH+=`<td class="num"><strong>${c||'—'}</strong></td>`;});
   pvH+=`<td class="num"><strong>${f.length}</strong></td></tr></tbody></table>`;
   document.getElementById('mnaPvWrap').innerHTML=pvH;
+  renNoActUpd(f,'mna',CH.mnaupd);
 }
 
 
@@ -1533,6 +1561,22 @@ function initCharts(){
         if(!els.length)return;
         const s=CH.st.data.labels[els[0].index];
         setV('ov-cur',getV('ov-cur')===s?'':s);renOv();
+      },onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
+  CH.ovupd=new Chart(document.getElementById('cOvUpd'),{type:'doughnut',
+    data:{labels:[],datasets:[{data:[],backgroundColor:[],borderWidth:2,borderColor:'#fff'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},animation:{duration:300},
+      onClick(e,els){
+        if(!els.length)return;
+        const u=CH.ovupd.data.labels[els[0].index];
+        setV('ov-upd',getV('ov-upd')===u?'':u);renOv();
+      },onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
+  CH.mnaupd=new Chart(document.getElementById('cMnaUpd'),{type:'doughnut',
+    data:{labels:[],datasets:[{data:[],backgroundColor:[],borderWidth:2,borderColor:'#fff'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},animation:{duration:300},
+      onClick(e,els){
+        if(!els.length)return;
+        const u=CH.mnaupd.data.labels[els[0].index];
+        setV('mna-upd',getV('mna-upd')===u?'':u);renMNA();
       },onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
   CH.upd=new Chart(document.getElementById('cUpd'),{type:'doughnut',
     data:{labels:[],datasets:[{data:[],backgroundColor:[],borderWidth:2,borderColor:'#fff'}]},
