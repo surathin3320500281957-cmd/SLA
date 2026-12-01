@@ -254,7 +254,7 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
   <div class="cgrid c3">
     <div class="ccard"><div class="ctit">กอง <span class="chint">— คลิก Bar เพื่อ filter</span></div>
       <div style="position:relative;height:195px;"><canvas id="cDept"></canvas></div></div>
-    <div class="ccard"><div class="ctit">NEXT_CUSTCARE <span class="chint">— คลิกเพื่อ filter</span></div>
+    <div class="ccard"><div class="ctit">NEXT_CUSTCARE <span class="chint">— แสดงผลตามฟิลเตอร์</span></div>
       <div class="plist" id="ovNextProg"></div>
       <div class="acc" id="ov-ref-acc" style="margin-top:10px;">
         <div class="acc-hd" onclick="document.getElementById('ov-ref-acc').classList.toggle('open')">
@@ -262,7 +262,7 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
         </div>
         <div class="acc-body"><table class="acc-tbl"><thead><tr><th>#</th><th>สถานะปัจจุบัน (update)</th><th>สถานะถัดไป (next_custcare)</th><th>จำนวน</th></tr></thead><tbody id="ov-ref-body"></tbody></table></div>
       </div></div>
-    <div class="ccard"><div class="ctit">จำนวนตามสถานะ UPDATE <span class="chint">— คลิกเพื่อ filter</span></div>
+    <div class="ccard"><div class="ctit">จำนวนตามสถานะ UPDATE <span class="chint">— แสดงผลตามฟิลเตอร์</span></div>
       <div class="plist" id="ovUpdProg"></div></div>
   </div>
   <div class="sec">
@@ -464,7 +464,7 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
   <div class="cgrid c3">
     <div class="ccard"><div class="ctit">กอง <span class="chint">— คลิก Bar เพื่อ filter</span></div>
       <div style="position:relative;height:195px;"><canvas id="cMDept"></canvas></div></div>
-    <div class="ccard"><div class="ctit">NEXT_CUSTCARE <span class="chint">— คลิกเพื่อ filter</span></div>
+    <div class="ccard"><div class="ctit">NEXT_CUSTCARE <span class="chint">— แสดงผลตามฟิลเตอร์</span></div>
       <div class="plist" id="mnaNextProg"></div>
       <div class="acc" id="mna-ref-acc" style="margin-top:10px;">
         <div class="acc-hd" onclick="document.getElementById('mna-ref-acc').classList.toggle('open')">
@@ -472,7 +472,7 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
         </div>
         <div class="acc-body"><table class="acc-tbl"><thead><tr><th>#</th><th>สถานะปัจจุบัน (update)</th><th>สถานะถัดไป (next_custcare)</th><th>จำนวน</th></tr></thead><tbody id="mna-ref-body"></tbody></table></div>
       </div></div>
-    <div class="ccard"><div class="ctit">จำนวนตามสถานะ UPDATE <span class="chint">— คลิกเพื่อ filter</span></div>
+    <div class="ccard"><div class="ctit">จำนวนตามสถานะ UPDATE <span class="chint">— แสดงผลตามฟิลเตอร์</span></div>
       <div class="plist" id="mnaUpdProg"></div></div>
   </div>
   <div class="sec">
@@ -813,7 +813,7 @@ const _col=u=>UC[u]||STAGE_COLORS[u]||'#3B82F6';
 function _barList(id,sorted,tot,isDim,fn,p){
   const el=document.getElementById(id);
   el.innerHTML=sorted.map(([u,c])=>`
-    <div class="pi" style="cursor:pointer;${isDim(u)?'opacity:.4;':''}" onclick="${fn}('${p}',this.dataset.u)" data-u="${u.replace(/"/g,'&quot;')}"><span class="plbl">${u}</span>
+    <div class="pi"><span class="plbl">${u}</span>
     <div class="pbg"><div class="pf" style="width:${(c/tot*100).toFixed(0)}%;background:${_col(u)};"></div></div>
     <span class="pc">${c}</span></div>`).join('')||'<span style="color:var(--t4);font-size:13px;font-style:italic;">ไม่มีรายการในชุดที่เลือก</span>';
 }
