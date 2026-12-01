@@ -472,8 +472,8 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
   <div class="cgrid c3">
     <div class="ccard"><div class="ctit">กอง <span class="chint">— คลิก Bar เพื่อ filter</span></div>
       <div style="position:relative;height:195px;"><canvas id="cMDept"></canvas></div></div>
-    <div class="ccard"><div class="ctit">สาขา <span class="chint">— คลิก Bar เพื่อ filter</span></div>
-      <div style="position:relative;height:195px;"><canvas id="cMBP"></canvas></div></div>
+    <div class="ccard"><div class="ctit">NEXT_CUSTCARE <span class="chint">— คลิกเพื่อ filter</span></div>
+      <div class="plist" id="mnaNextProg" style="max-height:195px;overflow-y:auto;"></div></div>
     <div class="ccard"><div class="ctit">สถานะดำเนินงาน</div>
       <div class="acc" id="mna-ref-acc">
         <div class="acc-hd" onclick="document.getElementById('mna-ref-acc').classList.toggle('open')">
@@ -837,6 +837,15 @@ function renNoActUpd(f,p,chart){
     <div class="pbg"><div class="pf" style="width:${(c/tot*100).toFixed(0)}%;background:${col(u)};"></div></div>
     <span class="pc">${c}</span></div>`).join('')||empty;
 }
+function renMnaNext(f){
+  const cnt=cb(f.filter(x=>x.next_custcare),'next_custcare'),sorted=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),tot=f.length||1,cur=getV('mna-next');
+  const col=u=>UC[u]||STAGE_COLORS[u]||'#3B82F6';
+  document.getElementById('mnaNextProg').innerHTML=sorted.map(([u,c])=>`
+    <div class="pi" style="cursor:pointer;${cur&&cur!==u?'opacity:.4;':''}" onclick="mnaNextClick(this.dataset.u)" data-u="${u.replace(/"/g,'&quot;')}"><span class="plbl">${u}</span>
+    <div class="pbg"><div class="pf" style="width:${(c/tot*100).toFixed(0)}%;background:${col(u)};"></div></div>
+    <span class="pc">${c}</span></div>`).join('')||'<span style="color:var(--t4);font-size:13px;font-style:italic;">ไม่มีรายการในชุดที่เลือก</span>';
+}
+function mnaNextClick(u){setV('mna-next',getV('mna-next')===u?'':u);renMNA();}
 let ovStatFilter='';
 
 function ovFiltered(){
@@ -1331,10 +1340,7 @@ function renMNA(){
   CH.mdept.data.datasets[0].data=deps.map(x=>f.filter(r=>r.dept===x).length);
   CH.mdept.data.datasets[0].backgroundColor=deps.map(x=>(!d||d===x)?DC[x]+'CC':DC[x]+'2A');
   CH.mdept.update('none');
-  CH.mbp.data.labels=bps.map(x=>x.replace('สคล.สาขา','').replace('สคจ.',''));
-  CH.mbp.data.datasets[0].data=bps.map(x=>f.filter(r=>r.bp===x).length);
-  CH.mbp.data.datasets[0].backgroundColor=bps.map(x=>(!b||b===x)?'#3B82F699':'#3B82F622');
-  CH.mbp.update('none');
+  renMnaNext(f);
   // Pie
   CH.mst.data.datasets[0].data=STAGES12.map(s=>f.filter(r=>curStage(r)===s).length);
   CH.mst.update();
@@ -1546,7 +1552,6 @@ function initCharts(){
         const cur=getV('ovna-upd');
         setV('ovna-upd',cur===u?'':u);renOvNA();
       },onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
-  const mbps=uniq(MNA,'bp');
   CH.mdept=new Chart(document.getElementById('cMDept'),{type:'bar',
     data:{labels:deps,datasets:[{data:deps.map(d=>MNA.filter(x=>x.dept===d).length),
       backgroundColor:deps.map(d=>DC[d]+'CC'),borderWidth:0,borderRadius:7}]},
@@ -1554,14 +1559,6 @@ function initCharts(){
       plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.parsed.y} รายการ`}}},
       scales:{x:{ticks:{color:tc,font:{size:13,family:'Sarabun'}},grid:{color:gc}},y:{ticks:{color:ty,font:{size:11}},grid:{color:gc}}},
       onClick(e,els){if(!els.length)return;setV('mna-dept',deps[els[0].index]);mnaDeptChange();},
-      onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
-  CH.mbp=new Chart(document.getElementById('cMBP'),{type:'bar',
-    data:{labels:mbps.map(b=>b.replace('สคล.สาขา','').replace('สคจ.','')),
-      datasets:[{data:mbps.map(b=>MNA.filter(x=>x.bp===b).length),backgroundColor:'#3B82F699',borderWidth:0,borderRadius:6}]},
-    options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.parsed.y} รายการ`}}},
-      scales:{x:{ticks:{color:tc,font:{size:11,family:'Sarabun'}},grid:{color:gc}},y:{ticks:{color:ty,font:{size:11}},grid:{color:gc}}},
-      onClick(e,els){if(!els.length)return;setV('mna-bp',mbps[els[0].index]);mnaBPChange();},
       onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
   CH.mst=new Chart(document.getElementById('cMStat'),{type:'doughnut',
     data:{labels:STAGES12,datasets:[{data:STAGES12.map(s=>MNA.filter(x=>curStage(x)===s).length),
