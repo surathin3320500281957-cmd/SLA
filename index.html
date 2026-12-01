@@ -266,17 +266,11 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
       <div class="leg" id="ov-pie-leg"></div>
       <div style="position:relative;height:155px;"><canvas id="cStat"></canvas></div></div>
   </div>
-  <div class="cgrid c2a">
-    <div class="ccard"><div class="ctit" style="margin-bottom:10px;">📌 กลุ่มข้อมูลที่เลือก</div>
-      <div id="selCard"><p style="color:var(--t4);font-size:13px;font-style:italic;">เลือกกอง/สาขา/โครงการ เพื่อดูรายละเอียด</p></div></div>
-    <div class="ccard"><div class="ctit" style="margin-bottom:10px;">🔥 Top 5 สาขา</div>
-      <div id="top5"></div></div>
-  </div>
   <div class="twocol">
-    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">สัดส่วน ปรับสรุปการ UPDATE <span class="chint">— เฉพาะ "ไม่ดำเนินการ" | คลิกเพื่อ filter</span></div>
+    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">สัดส่วน ปรับสรุปการ UPDATE <span class="chint">— คลิกเพื่อ filter</span></div>
       <div class="leg" id="ov-upd-leg"></div>
       <div style="position:relative;height:165px;"><canvas id="cOvUpd"></canvas></div></div>
-    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">จำนวนตามสถานะ UPDATE <span class="chint">— เฉพาะ "ไม่ดำเนินการ"</span></div>
+    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">จำนวนตามสถานะ UPDATE</div>
       <div class="plist" id="ovUpdProg"></div></div>
   </div>
   <div class="sec">
@@ -490,17 +484,11 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
       <div class="leg" id="mna-pie-leg"></div>
       <div style="position:relative;height:155px;"><canvas id="cMStat"></canvas></div></div>
   </div>
-  <div class="cgrid c2a">
-    <div class="ccard"><div class="ctit" style="margin-bottom:10px;">📌 กลุ่มข้อมูลที่เลือก</div>
-      <div id="mnaSelCard"><p style="color:var(--t4);font-size:13px;font-style:italic;">เลือกกอง/สาขา/โครงการ เพื่อดูรายละเอียด</p></div></div>
-    <div class="ccard"><div class="ctit" style="margin-bottom:10px;">🔥 Top 5 สาขา</div>
-      <div id="mnaTop5"></div></div>
-  </div>
   <div class="twocol">
-    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">สัดส่วน ปรับสรุปการ UPDATE <span class="chint">— เฉพาะ "ไม่ดำเนินการ" | คลิกเพื่อ filter</span></div>
+    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">สัดส่วน ปรับสรุปการ UPDATE <span class="chint">— คลิกเพื่อ filter</span></div>
       <div class="leg" id="mna-upd-leg"></div>
       <div style="position:relative;height:165px;"><canvas id="cMnaUpd"></canvas></div></div>
-    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">จำนวนตามสถานะ UPDATE <span class="chint">— เฉพาะ "ไม่ดำเนินการ"</span></div>
+    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">จำนวนตามสถานะ UPDATE</div>
       <div class="plist" id="mnaUpdProg"></div></div>
   </div>
   <div class="sec">
@@ -838,15 +826,15 @@ function inLagRange(days_lag,range){
 // ════════════════════════════════
 // ov-stat: filter by status card click
 function renNoActUpd(f,p,chart){
-  const na=f.filter(x=>curStage(x)==='ไม่ดำเนินการ'&&updSummary(x));
-  const cnt=cb(na,'update'),sorted=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),tot=na.length||1;
+  const cnt=cb(f.filter(x=>x.update),'update'),sorted=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),tot=f.length||1;
+  const col=u=>UC[u]||STAGE_COLORS[u]||'#888';
   chart.data.labels=sorted.map(s=>s[0]);chart.data.datasets[0].data=sorted.map(s=>s[1]);
-  chart.data.datasets[0].backgroundColor=sorted.map(s=>UC[s[0]]||'#888');chart.update();
-  const empty='<span style="color:var(--t4);font-size:13px;font-style:italic;">ไม่มีรายการ "ไม่ดำเนินการ" ในชุดที่เลือก</span>';
-  document.getElementById(p+'-upd-leg').innerHTML=sorted.map(([u,c])=>`<span class="li"><span class="ld" style="background:${UC[u]||'#888'}"></span>${u} ${c}</span>`).join('')||empty;
+  chart.data.datasets[0].backgroundColor=sorted.map(s=>col(s[0]));chart.update();
+  const empty='<span style="color:var(--t4);font-size:13px;font-style:italic;">ไม่มีรายการในชุดที่เลือก</span>';
+  document.getElementById(p+'-upd-leg').innerHTML=sorted.map(([u,c])=>`<span class="li"><span class="ld" style="background:${col(u)}"></span>${u} ${c}</span>`).join('')||empty;
   document.getElementById(p+'UpdProg').innerHTML=sorted.map(([u,c])=>`
     <div class="pi"><span class="plbl">${u}</span>
-    <div class="pbg"><div class="pf" style="width:${(c/tot*100).toFixed(0)}%;background:${UC[u]||'#888'};"></div></div>
+    <div class="pbg"><div class="pf" style="width:${(c/tot*100).toFixed(0)}%;background:${col(u)};"></div></div>
     <span class="pc">${c}</span></div>`).join('')||empty;
 }
 let ovStatFilter='';
@@ -929,25 +917,6 @@ function renOv(){
     const c=f.filter(r=>curStage(r)===s).length;
     return c?`<span class="li"><span class="ld" style="background:${STAGE_COLORS[s]}"></span>${s} ${c}</span>`:'';
   }).join('');
-  // Selection card
-  const lines=[];
-  if(d)lines.push(`กอง: <strong>${d}</strong>`);
-  if(b)lines.push(`สาขา: <strong>${b}</strong>`);
-  if(p)lines.push(`โครงการ: <strong>${p}</strong>`);
-  if(ovStatFilter)lines.push(`สถานะ: <strong>${ovStatFilter}</strong>`);
-  const topStat=Object.entries(cb(f,'status')).sort((a,b)=>b[1]-a[1]).slice(0,4);
-  let h=lines.length?`<div style="margin-bottom:10px;font-size:14px;color:var(--t2);">${lines.join(' | ')}<br><span style="color:var(--t4);font-size:12px;">${f.length.toLocaleString()} รายการ</span></div>`:'';
-  h+=topStat.map(([s,c])=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #EBF2FA;">
-    <span class="badge ${SB[s]||'bgy'}">${s}</span><strong style="font-size:14px;">${c}</strong></div>`).join('');
-  document.getElementById('selCard').innerHTML=h||'<p style="color:var(--t4);font-style:italic;">เลือกข้อมูลเพื่อดูรายละเอียด</p>';
-  // Top5
-  const t5=Object.entries(cb(f,'bp')).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  const mx=t5[0]?t5[0][1]:1;
-  document.getElementById('top5').innerHTML=t5.map(([bp,c],i)=>`
-    <div class="t5i"><span class="t5r">${i+1}</span>
-    <div class="t5inf"><div class="t5n">${bp}</div>
-    <div class="t5bg"><div class="t5f" style="width:${Math.round(c/mx*100)}%"></div></div></div>
-    <span class="t5c">${c}</span></div>`).join('');
   // Overview Table
   document.getElementById('ovBody').innerHTML=f.map((x,i)=>`<tr>
     <td style="color:var(--t4);font-size:12px;">${i+1}</td>
@@ -1373,25 +1342,6 @@ function renMNA(){
     const c=f.filter(r=>curStage(r)===s).length;
     return c?`<span class="li"><span class="ld" style="background:${STAGE_COLORS[s]}"></span>${s} ${c}</span>`:'';
   }).join('');
-  // Selection card
-  const lines=[];
-  if(d)lines.push(`กอง: <strong>${d}</strong>`);
-  if(b)lines.push(`สาขา: <strong>${b}</strong>`);
-  if(p)lines.push(`โครงการ: <strong>${p}</strong>`);
-  if(mnaStatFilter)lines.push(`สถานะ: <strong>${mnaStatFilter}</strong>`);
-  const topStat=Object.entries(cb(f,'status')).sort((a,b)=>b[1]-a[1]).slice(0,4);
-  let h=lines.length?`<div style="margin-bottom:10px;font-size:14px;color:var(--t2);">${lines.join(' | ')}<br><span style="color:var(--t4);font-size:12px;">${f.length.toLocaleString()} รายการ</span></div>`:'';
-  h+=topStat.map(([s,c])=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #EBF2FA;">
-    <span class="badge ${SB[s]||'bgy'}">${s}</span><strong style="font-size:14px;">${c}</strong></div>`).join('');
-  document.getElementById('mnaSelCard').innerHTML=h||'<p style="color:var(--t4);font-style:italic;">เลือกข้อมูลเพื่อดูรายละเอียด</p>';
-  // Top5
-  const t5=Object.entries(cb(f,'bp')).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  const mx=t5[0]?t5[0][1]:1;
-  document.getElementById('mnaTop5').innerHTML=t5.map(([bp,c],i)=>`
-    <div class="t5i"><span class="t5r">${i+1}</span>
-    <div class="t5inf"><div class="t5n">${bp}</div>
-    <div class="t5bg"><div class="t5f" style="width:${Math.round(c/mx*100)}%"></div></div></div>
-    <span class="t5c">${c}</span></div>`).join('');
   // Overview Table
   document.getElementById('mnaBody').innerHTML=f.map((x,i)=>`<tr>
     <td style="color:var(--t4);font-size:12px;">${i+1}</td>
@@ -1568,7 +1518,7 @@ function initCharts(){
       onClick(e,els){
         if(!els.length)return;
         const u=CH.ovupd.data.labels[els[0].index];
-        setV('ov-upd',getV('ov-upd')===u?'':u);renOv();
+        if(STAGES11.includes(u)){setV('ov-cur',getV('ov-cur')===u?'':u);}else{setV('ov-upd',getV('ov-upd')===u?'':u);}renOv();
       },onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
   CH.mnaupd=new Chart(document.getElementById('cMnaUpd'),{type:'doughnut',
     data:{labels:[],datasets:[{data:[],backgroundColor:[],borderWidth:2,borderColor:'#fff'}]},
@@ -1576,7 +1526,7 @@ function initCharts(){
       onClick(e,els){
         if(!els.length)return;
         const u=CH.mnaupd.data.labels[els[0].index];
-        setV('mna-upd',getV('mna-upd')===u?'':u);renMNA();
+        if(STAGES11.includes(u)){setV('mna-cur',getV('mna-cur')===u?'':u);}else{setV('mna-upd',getV('mna-upd')===u?'':u);}renMNA();
       },onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
   CH.upd=new Chart(document.getElementById('cUpd'),{type:'doughnut',
     data:{labels:[],datasets:[{data:[],backgroundColor:[],borderWidth:2,borderColor:'#fff'}]},
