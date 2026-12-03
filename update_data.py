@@ -294,19 +294,29 @@ def build_na(af_by_cust, na_fields):
 # 5) ข้อมูลหน่วยงานอื่น — MNA (เหลือเฉพาะแท็บ ไม่ดำเนินการ — ลบ ZM/RJ/MZM/MRJ แล้ว 16-11-69) (main tab ใหม่, โครงสร้างเดียวกับ NA/ZM/RJ)
 # ═══════════════════════════════════════════════════════════
 def build_mna(af_by_cust, na_fields):
+    # กฎ (ปรับ 03-12-69): sheet หน่วยอื่น "ไม่ต้องมี" คอลัมน์ ปรับสรุปการUPDATE / หมายเหตุ อีกต่อไป
+    #  - ปรับสรุปการ UPDATE: พบใน AF → ค่าจาก AF ตามระบบ (เหมือนเดิม) | ไม่พบใน AF → 'ไม่พบในCT_NotSend' (สคริปต์ใส่เอง)
+    #  - หมายเหตุ: lookup จาก sheet สำหรับกรอง-ตรวจสอบ (SHEET_CK) ด้วยรหัสลูกค้า — ไม่เจอ = ว่าง
+    #  - ข้อมูลอื่นของแถวที่ไม่พบใน AF (กอง/สำนักงาน/โครงการ/บ้านเลขที่/ชื่อ/CHANGE_STATUS/CONFIRM_FLAG) ยังอ่านจาก sheet หน่วยอื่น
+    NOT_FOUND_AF = 'ไม่พบในCT_NotSend'
     df_ck = pd.read_excel(EXCEL_FILE, sheet_name=SHEET_MNA, header=3)
+    df_ck_note = pd.read_excel(EXCEL_FILE, sheet_name=SHEET_CK, header=2)
+    note_lookup = {}
+    for _, r in df_ck_note.iterrows():
+        c = num_int(r['รหัสลูกค้า'])
+        if c:
+            note_lookup[c] = s(r.get('หมายเหตุ'))
     mna_new = []
     found_cnt = not_found_cnt = 0
     for _, r in df_ck.iterrows():
         cust = num_int(r['รหัสลูกค้า'])
         if not cust:
             continue
-        note = s(r.get('หมายเหตุ'))
         if cust in af_by_cust:
             rec = dict(af_by_cust[cust])
             found_cnt += 1
         else:
-            upd = s(r.get('ปรับสรุปการUPDATE'))
+            upd = NOT_FOUND_AF
             rec = {k: '' for k in na_fields}
             rec.update({
                 'dept': s(r.get('กอง')), 'bp': s(r.get('สำนักงาน')), 'proj': s(r.get('โครงการ')),
@@ -316,7 +326,7 @@ def build_mna(af_by_cust, na_fields):
                 'ck_custcare_st_grp': 'ไม่เคยซ่อม',
             })
             not_found_cnt += 1
-        rec['note'] = note
+        rec['note'] = note_lookup.get(cust, '')
         mna_new.append(rec)
     return mna_new, found_cnt, not_found_cnt
 
