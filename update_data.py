@@ -273,7 +273,7 @@ def build_na(af_by_cust, na_fields):
             rec = dict(af_by_cust[cust])
             found_cnt += 1
         else:
-            upd = s(r.get('ปรับสรุปการUPDATE'))
+            upd = 'ไม่พบในCT_NotSend'   # ไม่พบใน AF = ไม่มีในระบบ (กฎเดียวกับ MNA, ยืนยันผู้ใช้ 03-12-69) — ถ้าพบใน AF ใช้ค่าตามระบบ/ข้อชี้แจง (ปรับสรุปการUPDATE) ตามเดิม
             rec = {k: '' for k in na_fields}
             rec.update({
                 'dept': s(r.get('กอง')), 'bp': s(r.get('สำนักงาน')), 'proj': s(r.get('โครงการ')),
