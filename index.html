@@ -242,7 +242,7 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
     <label>ช่วงวันรอจัดหาผู้รับจ้าง:</label><select id="ov-ck09" onchange="renOv()"><option value="">ทั้งหมด</option></select>
     <label>วันค้างสถานะ:</label><select id="ov-lag" onchange="renOv()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
     <label>วันค้างสถานะซ่อมหลังสุด:</label><select id="ov-cklag" onchange="renOv()"><option value="">ทั้งหมด</option><option value="never">ไม่เคยซ่อม</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
-    <label>วันที่ค้างสัญญา:</label><select id="ov-cdlag" onchange="renOv()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
+    <label>วันที่ค้างสัญญา:</label><select id="ov-cdlag" onchange="renOv()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select><label>วันที่ทำสัญญา:</label><select id="ov-cdate" onchange="renOv()"><option value="">ทั้งหมด</option></select>
     <label>วันค้างรับคำร้องแจ้งซ่อม:</label><select id="ov-rqlag" onchange="renOv()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
     <label>เช็คสถานะซ่อมหลังสุด:</label><select id="ov-ck" onchange="renOv()"><option value="">ทั้งหมด</option></select>
     <label>หมายเหตุ:</label><select id="ov-note" onchange="renOv()"><option value="">ทั้งหมด</option><option value="มีหมายเหตุ">มีหมายเหตุ</option><option value="ไม่มีหมายเหตุ">ไม่มีหมายเหตุ</option></select>
@@ -318,7 +318,7 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
     <label>ช่วงวันรอจัดหาผู้รับจ้าง:</label><select id="ovna-ck09" onchange="renOvNA()"><option value="">ทั้งหมด</option></select>
     <label>วันค้างสถานะ:</label><select id="ovna-lag" onchange="renOvNA()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
     <label>วันค้างสถานะซ่อมหลังสุด:</label><select id="ovna-cklag" onchange="renOvNA()"><option value="">ทั้งหมด</option><option value="never">ไม่เคยซ่อม</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
-    <label>วันที่ค้างสัญญา:</label><select id="ovna-cdlag" onchange="renOvNA()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
+    <label>วันที่ค้างสัญญา:</label><select id="ovna-cdlag" onchange="renOvNA()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select><label>วันที่ทำสัญญา:</label><select id="ovna-cdate" onchange="renOvNA()"><option value="">ทั้งหมด</option></select>
     <label>เช็คสถานะซ่อมหลังสุด:</label><select id="ovna-ck" onchange="renOvNA()"><option value="">ทั้งหมด</option></select>
     <label>หมายเหตุ:</label><select id="ovna-note" onchange="renOvNA()"><option value="">ทั้งหมด</option><option value="มีหมายเหตุ">มีหมายเหตุ</option><option value="ไม่มีหมายเหตุ">ไม่มีหมายเหตุ</option></select>
     <button class="fbtn fbtn-clr" onclick="ovnaClear()">✕ ล้าง</button>
@@ -385,7 +385,7 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
     <label>ช่วงวันรอจัดหาผู้รับจ้าง:</label><select id="na-ck09" onchange="renNA()"><option value="">ทั้งหมด</option></select>
     <label>วันค้างสถานะ:</label><select id="na-lag" onchange="renNA()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
     <label>วันค้างสถานะซ่อมหลังสุด:</label><select id="na-cklag" onchange="renNA()"><option value="">ทั้งหมด</option><option value="never">ไม่เคยซ่อม</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
-    <label>วันที่ค้างสัญญา:</label><select id="na-cdlag" onchange="renNA()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
+    <label>วันที่ค้างสัญญา:</label><select id="na-cdlag" onchange="renNA()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select><label>วันที่ทำสัญญา:</label><select id="na-cdate" onchange="renNA()"><option value="">ทั้งหมด</option></select>
     <label>เช็คสถานะซ่อมหลังสุด:</label><select id="na-ck" onchange="renNA()"><option value="">ทั้งหมด</option></select>
     <button class="fbtn fbtn-clr" onclick="naClear()">✕ ล้าง</button>
     <span class="fcnt" id="na-cnt"></span>
@@ -452,7 +452,7 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
     <label>ช่วงวันรอจัดหาผู้รับจ้าง:</label><select id="mna-ck09" onchange="renMNA()"><option value="">ทั้งหมด</option></select>
     <label>วันค้างสถานะ:</label><select id="mna-lag" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
     <label>วันค้างสถานะซ่อมหลังสุด:</label><select id="mna-cklag" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="never">ไม่เคยซ่อม</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
-    <label>วันที่ค้างสัญญา:</label><select id="mna-cdlag" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
+    <label>วันที่ค้างสัญญา:</label><select id="mna-cdlag" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select><label>วันที่ทำสัญญา:</label><select id="mna-cdate" onchange="renMNA()"><option value="">ทั้งหมด</option></select>
     <label>วันค้างรับคำร้องแจ้งซ่อม:</label><select id="mna-rqlag" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="1-30">0-30 วัน</option><option value="31-60">31-60 วัน</option><option value="61-90">61-90 วัน</option><option value="90+">เกิน 90 วัน</option></select>
     <label>เช็คสถานะซ่อมหลังสุด:</label><select id="mna-ck" onchange="renMNA()"><option value="">ทั้งหมด</option></select>
     <label>หมายเหตุ:</label><select id="mna-note" onchange="renMNA()"><option value="">ทั้งหมด</option><option value="มีหมายเหตุ">มีหมายเหตุ</option><option value="ไม่มีหมายเหตุ">ไม่มีหมายเหตุ</option></select>
@@ -589,7 +589,7 @@ function fieldLag(x,k){const v=x[k];return(v===''||v==null||isNaN(+v))?null:+v;}
 function lagLabel(v){const c=lagCustomText(v);return c?`${c} (กำหนดเอง)`:(LAG_LABELS[v]||v);}
 function lagPruneCustom(sel){
   if(!sel||sel.tagName!=='SELECT')return;
-  [...sel.options].forEach(o=>{if(o.value.startsWith('c:')&&o.value!==sel.value)o.remove();});
+  [...sel.options].forEach(o=>{if((o.value.startsWith('c:')||o.value.startsWith('d:'))&&o.value!==sel.value)o.remove();});
 }
 // วันค้างทำสัญญา: จำนวนวันจากวันทำสัญญา (start_con, รูปแบบ DD/MM/YY พ.ศ.) ถึง UPD_REF_DATE
 function parseDMY(str){
@@ -658,6 +658,7 @@ const OV_CHIP_CFG=[
   ['lag','วันค้างสถานะ','orange','renOv',v=>lagLabel(v)],
   ['cklag','วันค้างสถานะซ่อมหลังสุด','orange','renOv',v=>cklagLabel(v)],
   ['cdlag','วันที่ค้างสัญญา','orange','renOv',v=>lagLabel(v)],
+  ['cdate','วันที่ทำสัญญา','orange','renOv',v=>dateRangeText(v)],
   ['note','หมายเหตุ','blue','renOv'],
   ['doc1','เลขที่หนังสือครั้งที่ 1','blue','renOv'],
   ['doc2','เลขที่หนังสือครั้งที่ 2','blue','renOv'],
@@ -673,6 +674,7 @@ function otherChipCfg(pfx,DeptFn,BPFn,RenFn){return [
   ['lag','วันค้างสถานะ','orange',RenFn,v=>lagLabel(v)],
   ['cklag','วันค้างสถานะซ่อมหลังสุด','orange',RenFn,v=>cklagLabel(v)],
   ['cdlag','วันที่ค้างสัญญา','orange',RenFn,v=>lagLabel(v)],
+  ['cdate','วันที่ทำสัญญา','orange',RenFn,v=>dateRangeText(v)],
 ];}
 const OVNA_CHIP_CFG=[...otherChipCfg('ovna','ovnaDeptChange','ovnaBPChange','renOvNA'),['note','หมายเหตุ','blue','renOvNA']];
 const NA_CHIP_CFG=[...otherChipCfg('na','naDeptChange','naBPChange','renNA'),['note','หมายเหตุ','blue','renNA',v=>v==='has'?'มีหมายเหตุ':'ไม่มีหมายเหตุ']];
@@ -836,7 +838,7 @@ function ovFiltered(){
   const d=getV('ov-dept'),b=getV('ov-bp'),p=getV('ov-proj'),ct=getV('ov-ctype');
   const g=getV('ov-guarantee'),cf=getV('ov-confirm'),cur=getV('ov-cur'),upd=getV('ov-upd');
   const ck9=getV('ov-ck09'),lag=getV('ov-lag'),ck=getV('ov-ck'),cklag=getV('ov-cklag'),note=getV('ov-note');
-  return AF.filter(x=>inLagRangeStrict(contractDateLagDays(x),getV('ov-cdlag'))&&inLagRangeStrict(reqLagDays(x),getV('ov-rqlag'))&&(!d||x.dept===d)&&(!b||x.bp===b)&&(!p||x.proj===p)&&(!ct||x.contract_type===ct)&&(!ovStatFilter||x.status===ovStatFilter)&&(!g||x.guarantee===g)&&(!cf||x.confirm_flag===cf)&&(!cur||(cur===DONE_MERGED?(x.update==='ดำเนินการเสร็จสิ้น'||x.update==='ขอเบิกเงินค่าจ้าง'):curStage(x)===cur))&&(!upd||x.update===upd)&&(!ck9||x.ck_aging09===ck9)&&inLagRangeStrict(statusLagDays(x),lag)&&(!ck||ckStatus(x)===ck)&&inCkLagRange(ckLagValue(x),cklag)&&(!note||(note==='มีหมายเหตุ'?Boolean(x.note):!x.note))&&(!getV('ov-next')||x.next_custcare===getV('ov-next'))&&(!getV('ov-doc1')||(getV('ov-doc1')==='มี'?Boolean(x.doc_no1):!x.doc_no1))&&(!getV('ov-doc2')||(getV('ov-doc2')==='มี'?Boolean(x.doc_no2):!x.doc_no2)));
+  return AF.filter(x=>inLagRangeStrict(contractDateLagDays(x),getV('ov-cdlag'))&&inDateRange(x.contract_date,getV('ov-cdate'))&&inLagRangeStrict(reqLagDays(x),getV('ov-rqlag'))&&(!d||x.dept===d)&&(!b||x.bp===b)&&(!p||x.proj===p)&&(!ct||x.contract_type===ct)&&(!ovStatFilter||x.status===ovStatFilter)&&(!g||x.guarantee===g)&&(!cf||x.confirm_flag===cf)&&(!cur||(cur===DONE_MERGED?(x.update==='ดำเนินการเสร็จสิ้น'||x.update==='ขอเบิกเงินค่าจ้าง'):curStage(x)===cur))&&(!upd||x.update===upd)&&(!ck9||x.ck_aging09===ck9)&&inLagRangeStrict(statusLagDays(x),lag)&&(!ck||ckStatus(x)===ck)&&inCkLagRange(ckLagValue(x),cklag)&&(!note||(note==='มีหมายเหตุ'?Boolean(x.note):!x.note))&&(!getV('ov-next')||x.next_custcare===getV('ov-next'))&&(!getV('ov-doc1')||(getV('ov-doc1')==='มี'?Boolean(x.doc_no1):!x.doc_no1))&&(!getV('ov-doc2')||(getV('ov-doc2')==='มี'?Boolean(x.doc_no2):!x.doc_no2)));
 }
 function ovDeptChange(){
   const d=getV('ov-dept');
@@ -851,7 +853,7 @@ function ovBPChange(){
   updSel('ov-proj',uniq(base,'proj'),'');
   renOv();
 }
-function ovClear(){setV('ov-cdlag','');setV('ov-rqlag','');setV('ov-doc1','');setV('ov-doc2','');setV('ov-next','');
+function ovClear(){setV('ov-cdlag','');setV('ov-cdate','');setV('ov-rqlag','');setV('ov-doc1','');setV('ov-doc2','');setV('ov-next','');
   setV('ov-dept','');setV('ov-bp','');setV('ov-proj','');setV('ov-ctype','');
   setV('ov-guarantee','');setV('ov-confirm','');setV('ov-cur','');setV('ov-upd','');
   setV('ov-ck09','');setV('ov-lag','');setV('ov-ck','');setV('ov-cklag','');setV('ov-note','');
@@ -1005,7 +1007,7 @@ function ovnaBase(){return OVNA;}
 function ovnaFiltered(){
   const d=getV('ovna-dept'),b=getV('ovna-bp'),p=getV('ovna-proj'),u=getV('ovna-upd'),ct=getV('ovna-ctype');
   const ck9=getV('ovna-ck09'),lag=getV('ovna-lag'),ck=getV('ovna-ck'),cklag=getV('ovna-cklag'),note=getV('ovna-note');
-  return ovnaBase().filter(x=>inLagRangeStrict(contractDateLagDays(x),getV('ovna-cdlag'))&&(!d||x.dept===d)&&(!b||x.bp===b)&&(!p||x.proj===p)&&(!ct||x.contract_type===ct)&&(!u||x.update===u)&&(!ck9||x.ck_aging09===ck9)&&inLagRange(x.days_lag,lag)&&(!ck||x.ck_custcare_st_grp===ck)&&inCkLagRange(ckLagValue(x),cklag)&&(!note||(note==='มีหมายเหตุ'?Boolean(x.note):!x.note)));
+  return ovnaBase().filter(x=>inLagRangeStrict(contractDateLagDays(x),getV('ovna-cdlag'))&&inDateRange(x.contract_date,getV('ovna-cdate'))&&(!d||x.dept===d)&&(!b||x.bp===b)&&(!p||x.proj===p)&&(!ct||x.contract_type===ct)&&(!u||x.update===u)&&(!ck9||x.ck_aging09===ck9)&&inLagRange(x.days_lag,lag)&&(!ck||x.ck_custcare_st_grp===ck)&&inCkLagRange(ckLagValue(x),cklag)&&(!note||(note==='มีหมายเหตุ'?Boolean(x.note):!x.note)));
 }
 function ovnaDeptChange(){
   const d=getV('ovna-dept'),base=d?ovnaBase().filter(x=>x.dept===d):ovnaBase();
@@ -1020,7 +1022,7 @@ function ovnaBPChange(){
   updSel('ovna-upd',uniq(base,'update'),'');updSel('ovna-ck09',uniq(base,'ck_aging09').filter(Boolean),'');
   renOvNA();
 }
-function ovnaClear(){setV('ovna-cdlag','');
+function ovnaClear(){setV('ovna-cdlag','');setV('ovna-cdate','');
   ['ovna-dept','ovna-bp','ovna-proj','ovna-ctype','ovna-upd','ovna-ck09','ovna-lag','ovna-ck','ovna-cklag','ovna-note'].forEach(id=>setV(id,''));
   const ob=ovnaBase();
   updSel('ovna-bp',uniq(ob,'bp'),'');updSel('ovna-proj',uniq(ob,'proj'),'');
@@ -1122,7 +1124,7 @@ function naBase(){return NA;}
 function naFiltered(){
   const d=getV('na-dept'),b=getV('na-bp'),p=getV('na-proj'),u=getV('na-upd'),ct=getV('na-ctype');
   const ck9=getV('na-ck09'),lag=getV('na-lag'),ck=getV('na-ck'),cklag=getV('na-cklag'),note=getV('na-note');
-  return naBase().filter(x=>inLagRangeStrict(contractDateLagDays(x),getV('na-cdlag'))&&(!d||x.dept===d)&&(!b||x.bp===b)&&(!p||x.proj===p)&&(!ct||x.contract_type===ct)&&(!u||x.update===u)&&(!ck9||x.ck_aging09===ck9)&&inLagRangeStrict(statusLagDays(x),lag)&&(!ck||ckStatus(x)===ck)&&inCkLagRange(ckLagValue(x),cklag)&&(!note||(note==='has'?Boolean(x.note):!x.note)));
+  return naBase().filter(x=>inLagRangeStrict(contractDateLagDays(x),getV('na-cdlag'))&&inDateRange(x.contract_date,getV('na-cdate'))&&(!d||x.dept===d)&&(!b||x.bp===b)&&(!p||x.proj===p)&&(!ct||x.contract_type===ct)&&(!u||x.update===u)&&(!ck9||x.ck_aging09===ck9)&&inLagRangeStrict(statusLagDays(x),lag)&&(!ck||ckStatus(x)===ck)&&inCkLagRange(ckLagValue(x),cklag)&&(!note||(note==='has'?Boolean(x.note):!x.note)));
 }
 function naDeptChange(){
   const d=getV('na-dept'),base=d?naBase().filter(x=>x.dept===d):naBase();
@@ -1137,7 +1139,7 @@ function naBPChange(){
   updSel('na-upd',uniq(base,'update'),'');updSel('na-ck09',uniq(base,'ck_aging09').filter(Boolean),'');
   renNA();
 }
-function naClear(){setV('na-cdlag','');
+function naClear(){setV('na-cdlag','');setV('na-cdate','');
   ['na-dept','na-bp','na-proj','na-ctype','na-upd','na-ck09','na-lag','na-ck','na-cklag','na-note'].forEach(id=>setV(id,''));
   const nb=naBase();
   updSel('na-bp',uniq(nb,'bp'),'');updSel('na-proj',uniq(nb,'proj'),'');
@@ -1250,7 +1252,7 @@ function mnaFiltered(){
   const d=getV('mna-dept'),b=getV('mna-bp'),p=getV('mna-proj'),ct=getV('mna-ctype');
   const g=getV('mna-guarantee'),cf=getV('mna-confirm'),cur=getV('mna-cur'),upd=getV('mna-upd');
   const ck9=getV('mna-ck09'),lag=getV('mna-lag'),ck=getV('mna-ck'),cklag=getV('mna-cklag'),note=getV('mna-note');
-  return mnaBase().filter(x=>inLagRangeStrict(contractDateLagDays(x),getV('mna-cdlag'))&&inLagRangeStrict(reqLagDays(x),getV('mna-rqlag'))&&(!d||x.dept===d)&&(!b||x.bp===b)&&(!p||x.proj===p)&&(!ct||x.contract_type===ct)&&(!mnaStatFilter||x.status===mnaStatFilter)&&(!g||x.guarantee===g)&&(!cf||x.confirm_flag===cf)&&(!cur||(cur===DONE_MERGED?(x.update==='ดำเนินการเสร็จสิ้น'||x.update==='ขอเบิกเงินค่าจ้าง'):curStage(x)===cur))&&(!upd||x.update===upd)&&(!ck9||x.ck_aging09===ck9)&&inLagRangeStrict(statusLagDays(x),lag)&&(!ck||ckStatus(x)===ck)&&inCkLagRange(ckLagValue(x),cklag)&&(!note||(note==='มีหมายเหตุ'?Boolean(x.note):!x.note))&&(!getV('mna-next')||x.next_custcare===getV('mna-next'))&&(!getV('mna-doc1')||(getV('mna-doc1')==='มี'?Boolean(x.doc_no1):!x.doc_no1))&&(!getV('mna-doc2')||(getV('mna-doc2')==='มี'?Boolean(x.doc_no2):!x.doc_no2)));
+  return mnaBase().filter(x=>inLagRangeStrict(contractDateLagDays(x),getV('mna-cdlag'))&&inDateRange(x.contract_date,getV('mna-cdate'))&&inLagRangeStrict(reqLagDays(x),getV('mna-rqlag'))&&(!d||x.dept===d)&&(!b||x.bp===b)&&(!p||x.proj===p)&&(!ct||x.contract_type===ct)&&(!mnaStatFilter||x.status===mnaStatFilter)&&(!g||x.guarantee===g)&&(!cf||x.confirm_flag===cf)&&(!cur||(cur===DONE_MERGED?(x.update==='ดำเนินการเสร็จสิ้น'||x.update==='ขอเบิกเงินค่าจ้าง'):curStage(x)===cur))&&(!upd||x.update===upd)&&(!ck9||x.ck_aging09===ck9)&&inLagRangeStrict(statusLagDays(x),lag)&&(!ck||ckStatus(x)===ck)&&inCkLagRange(ckLagValue(x),cklag)&&(!note||(note==='มีหมายเหตุ'?Boolean(x.note):!x.note))&&(!getV('mna-next')||x.next_custcare===getV('mna-next'))&&(!getV('mna-doc1')||(getV('mna-doc1')==='มี'?Boolean(x.doc_no1):!x.doc_no1))&&(!getV('mna-doc2')||(getV('mna-doc2')==='มี'?Boolean(x.doc_no2):!x.doc_no2)));
 }
 function mnaDeptChange(){
   const d=getV('mna-dept');
@@ -1265,7 +1267,7 @@ function mnaBPChange(){
   updSel('mna-proj',uniq(base,'proj'),'');
   renMNA();
 }
-function mnaClear(){setV('mna-cdlag','');setV('mna-rqlag','');setV('mna-doc1','');setV('mna-doc2','');setV('mna-next','');
+function mnaClear(){setV('mna-cdlag','');setV('mna-cdate','');setV('mna-rqlag','');setV('mna-doc1','');setV('mna-doc2','');setV('mna-next','');
   setV('mna-dept','');setV('mna-bp','');setV('mna-proj','');setV('mna-ctype','');
   setV('mna-guarantee','');setV('mna-confirm','');setV('mna-cur','');setV('mna-upd','');
   setV('mna-ck09','');setV('mna-lag','');setV('mna-ck','');setV('mna-cklag','');setV('mna-note','');
@@ -1624,7 +1626,8 @@ function lagRefreshHeads(){
     const v=sel.value,b=th.querySelector('.lagbadge');if(!b)return;
     th.classList.toggle('lag-on',!!v);
     if(!v){b.style.display='none';b.textContent='';return;}
-    const txt=lagCustomText(v)||(v==='never'?'ไม่เคยซ่อม':LAG_LABELS[v]||v);
+    const dtxt=dateRangeText(v);
+    const txt=dtxt||lagCustomText(v)||(v==='never'?'ไม่เคยซ่อม':LAG_LABELS[v]||v);
     b.textContent=(v.startsWith('c:')?'กำหนดเอง ':'')+txt;b.style.display='block';
   });
 }
@@ -1667,7 +1670,77 @@ function lagOpenPop(th,name,sid){
   p.addEventListener('keydown',e=>{if(e.key==='Enter')apply();});
   p.querySelector('#lpLo').focus();
 }
-lagInitHeads();
+
+// ═══ ช่วงวันที่ทำสัญญา: เก็บเป็นค่า select 'd:YYYY-MM-DD~YYYY-MM-DD' (ค.ศ., ด้านใดว่างได้) เทียบกับ contract_date (DD/MM/YY พ.ศ.) ═══
+function dateRangeParts(v){const m=/^d:(\d{4}-\d{2}-\d{2})?~(\d{4}-\d{2}-\d{2})?$/.exec(v||'');return m?[m[1]||'',m[2]||'']:null;}
+function isoToDate(s){const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function isoToBE(s){const p=s.split('-');return `${p[2]}/${p[1]}/${String((+p[0]+543)%100).padStart(2,'0')}`;}
+function dateRangeText(v){
+  const r=dateRangeParts(v);if(!r)return null;
+  const [lo,hi]=r;
+  if(lo&&hi)return `${isoToBE(lo)} – ${isoToBE(hi)}`;
+  if(lo)return `ตั้งแต่ ${isoToBE(lo)}`;
+  if(hi)return `ไม่เกิน ${isoToBE(hi)}`;
+  return 'ทุกช่วง';
+}
+// ไม่มีวันที่ทำสัญญา = ไม่ผ่านเมื่อมีการกรองช่วงวันที่
+function inDateRange(s,v){
+  const r=dateRangeParts(v);if(!r)return true;
+  const dt=parseDMY(s);if(!dt)return false;
+  if(r[0]&&dt<isoToDate(r[0]))return false;
+  if(r[1]&&dt>isoToDate(r[1]))return false;
+  return true;
+}
+const DATE_HEADS=[['tOv','วันที่ทำสัญญา','ov-cdate'],['tOvNA','วันที่ทำสัญญา','ovna-cdate'],['tNA','วันที่ทำสัญญา','na-cdate'],['tMNA','วันที่ทำสัญญา','mna-cdate']];
+function dateInitHeads(){
+  DATE_HEADS.forEach(([tid,txt,sid])=>{
+    const tb=document.getElementById(tid);if(!tb)return;
+    const th=[...tb.querySelectorAll('thead th')].find(h=>h.textContent.trim()===txt);
+    if(!th)return;
+    th.classList.add('lagth');th.dataset.lagSel=sid;
+    th.title='คลิกเพื่อกำหนดช่วง'+txt+' (จากวันที่–ถึงวันที่)';
+    th.innerHTML=txt+'<span class="lagi">▼</span><span class="lagbadge" style="display:none"></span>';
+    th.addEventListener('click',e=>{e.stopPropagation();dateOpenPop(th,txt,sid);});
+  });
+}
+function dateOpenPop(th,name,sid){
+  lagClosePop();
+  const sel=document.getElementById(sid);if(!sel)return;
+  const cur=dateRangeParts(sel.value)||['',''];
+  const p=document.createElement('div');p.id='lagPop';
+  p.innerHTML=`<div class="lp-t">กำหนดช่วง: ${name}</div>
+  <div class="lp-s">ใช้กับตัวกรอง "${name}" ของตารางนี้เท่านั้น · แถวที่ไม่มีวันที่ทำสัญญาจะไม่ถูกนับ</div>
+  <div class="lp-r">จาก <input id="lpD1" type="date" value="${cur[0]}"> ถึง <input id="lpD2" type="date" value="${cur[1]}"></div>
+  <div class="lp-s" id="lpPrev"></div>
+  <div class="lp-s">เว้น "ถึง" ว่าง = ตั้งแต่วันที่ขึ้นไป · เว้น "จาก" ว่าง = ไม่เกินวันที่</div>
+  <div class="lp-e" id="lpErr"></div>
+  <div class="lp-b"><button class="lp-clr">ล้างช่วง</button><button class="lp-x">ยกเลิก</button><button class="lp-ok">ใช้ช่วงนี้</button></div>`;
+  document.body.appendChild(p);
+  const r=th.getBoundingClientRect();
+  const left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+document.documentElement.clientWidth-p.offsetWidth-8));
+  p.style.left=left+'px';p.style.top=(window.scrollY+r.bottom+4)+'px';
+  const d1=p.querySelector('#lpD1'),d2=p.querySelector('#lpD2'),prev=p.querySelector('#lpPrev'),err=p.querySelector('#lpErr');
+  const upd=()=>{const t=dateRangeText(`d:${d1.value}~${d2.value}`);prev.textContent=(d1.value||d2.value)?('พ.ศ.: '+t):'';};
+  d1.oninput=d2.oninput=upd;upd();
+  const apply=()=>{
+    const a=d1.value,b=d2.value;err.textContent='';
+    if(!a&&!b){err.textContent='เลือกอย่างน้อย 1 ช่อง (หรือกด "ล้างช่วง")';return;}
+    if(a&&b&&a>b){err.textContent='"จาก" ต้องไม่หลังวันที่ "ถึง"';return;}
+    const val=`d:${a}~${b}`;
+    let op=[...sel.options].find(o=>o.value===val);
+    if(!op){op=document.createElement('option');op.value=val;sel.appendChild(op);}
+    op.textContent='กำหนดเอง: '+dateRangeText(val);
+    sel.value=val;lagPruneCustom(sel);lagClosePop();
+    sel.dispatchEvent(new Event('change'));
+  };
+  p.querySelector('.lp-ok').onclick=apply;
+  p.querySelector('.lp-x').onclick=lagClosePop;
+  p.querySelector('.lp-clr').onclick=()=>{sel.value='';lagPruneCustom(sel);lagClosePop();sel.dispatchEvent(new Event('change'));};
+  p.addEventListener('keydown',e=>{if(e.key==='Enter')apply();});
+  d1.focus();
+}
+lagInitHeads();dateInitHeads();
+lagRefreshHeads();
 
 // ═══ วันที่ข้อมูลของแต่ละแท็บย่อย (SHEET_DATES จาก update_data.py; ว่าง = ไม่แสดง) ═══
 function parseDmyBE(s){const m=/^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(s||'');return m?new Date(+m[3]-543,+m[2]-1,+m[1]):null;}
