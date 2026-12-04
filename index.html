@@ -327,9 +327,8 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
   <div class="chips-row" id="ovna-chips"></div>
   <div class="krow k4" id="ovnaKRow"></div>
   <div class="twocol">
-    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">สัดส่วน ปรับสรุปการ UPDATE</div>
-      <div class="leg" id="ovna-pie-leg"></div>
-      <div style="position:relative;height:165px;"><canvas id="cOvnaUpd"></canvas></div></div>
+    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">สาขา <span class="chint">— คลิก Bar เพื่อ filter</span></div>
+      <div style="position:relative;height:230px;"><canvas id="cOvnaBP"></canvas></div></div>
     <div class="ccard"><div class="ctit" style="margin-bottom:8px;">จำนวนตามสถานะ UPDATE</div>
       <div class="plist" id="ovnaUpdProg"></div></div>
   </div>
@@ -1051,10 +1050,10 @@ function renOvNA(){
   const updCnt=cb(f,'update');
   const sorted=Object.entries(updCnt).sort((a,b)=>b[1]-a[1]);
   const total=f.length||1;
-  const labs=sorted.map(s=>s[0]),vals=sorted.map(s=>s[1]),cols=sorted.map(s=>UC[s[0]]||'#888');
-  CH.ovnaUpd.data.labels=labs;CH.ovnaUpd.data.datasets[0].data=vals;CH.ovnaUpd.data.datasets[0].backgroundColor=cols;CH.ovnaUpd.update();
-  document.getElementById('ovna-pie-leg').innerHTML=sorted.map(([u,c])=>
-    `<span class="li"><span class="ld" style="background:${UC[u]||'#888'}"></span>${u} ${c}</span>`).join('');
+  {const bpAll=uniq(ovnaBase(),'bp'),sb=getV('ovna-bp');
+   const bc=bpAll.map(x=>[x,f.filter(r=>r.bp===x).length]).sort((a,b)=>b[1]-a[1]);
+   CH.ovnaBP.data.labels=bc.map(s=>s[0]);CH.ovnaBP.data.datasets[0].data=bc.map(s=>s[1]);
+   CH.ovnaBP.data.datasets[0].backgroundColor=bc.map(s=>(!sb||sb===s[0])?'#D97706CC':'#D977062A');CH.ovnaBP.update('none');}
   document.getElementById('ovnaUpdProg').innerHTML=sorted.map(([u,c])=>`
     <div class="pi"><span class="plbl">${u}</span>
     <div class="pbg"><div class="pf" style="width:${(c/total*100).toFixed(0)}%;background:${UC[u]||'#888'};"></div></div>
@@ -1469,15 +1468,13 @@ function initCharts(){
       scales:{x:{ticks:{color:tc,font:{size:13,family:'Sarabun'}},grid:{color:gc}},y:{ticks:{color:ty,font:{size:11}},grid:{color:gc}}},
       onClick(e,els){if(!els.length)return;setV('na-dept',deps[els[0].index]);naDeptChange();},
       onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
-  CH.ovnaUpd=new Chart(document.getElementById('cOvnaUpd'),{type:'doughnut',
-    data:{labels:[],datasets:[{data:[],backgroundColor:[],borderWidth:2,borderColor:'#fff'}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},animation:{duration:300},
-      onClick(e,els){
-        if(!els.length)return;
-        const u=CH.ovnaUpd.data.labels[els[0].index];
-        const cur=getV('ovna-upd');
-        setV('ovna-upd',cur===u?'':u);renOvNA();
-      },onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
+  CH.ovnaBP=new Chart(document.getElementById('cOvnaBP'),{type:'bar',
+    data:{labels:[],datasets:[{data:[],backgroundColor:[],borderWidth:0,borderRadius:5}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.parsed.x} รายการ`}}},
+      scales:{x:{ticks:{color:ty,font:{size:11},precision:0},grid:{color:gc}},y:{ticks:{color:tc,font:{size:12,family:'Sarabun'}},grid:{display:false}}},
+      onClick(e,els){if(!els.length)return;const b=CH.ovnaBP.data.labels[els[0].index];setV('ovna-bp',getV('ovna-bp')===b?'':b);ovnaBPChange();},
+      onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
   CH.mdept=new Chart(document.getElementById('cMDept'),{type:'bar',
     data:{labels:deps,datasets:[{data:deps.map(d=>MNA.filter(x=>x.dept===d).length),
       backgroundColor:deps.map(d=>DC[d]+'CC'),borderWidth:0,borderRadius:7}]},
