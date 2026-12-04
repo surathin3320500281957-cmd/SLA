@@ -364,15 +364,9 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
 
 <!-- ══ NO ACTION ══ -->
 <div id="tp-na" class="tpane">
-  <div class="subtabbar">
-    <button class="stbtn on" onclick="naSub(1,this)">⚠️ ไม่ดำเนินการ(สคล/สคจ ชี้แจง) <span class="pill" id="na-sub-cnt-1">0</span></button>
-  </div>
+  <span id="na-sub-cnt-1" style="display:none">0</span>
   <div class="na-subview on" id="na-sub1">
   <div class="dbadge" id="db-na" style="display:none"></div>
-  <div class="wban"><span style="font-size:22px;">⚠️</span><div>
-    <h4>รายการ "ไม่ดำเนินการ(สคล/สคจ ชี้แจง)" — ต้องติดตาม</h4>
-    <p>เชื่อมข้อมูลผ่านรหัสลูกค้า → sheet "สำหรับกรอง-ตรวจสอบ" | คอลัมน์ "ปรับสรุปการ UPDATE"</p>
-  </div></div>
   <div class="frow">
     <label>กอง:</label><select id="na-dept" onchange="naDeptChange()"><option value="">ทั้งหมด</option></select>
     <span class="sep">›</span>
@@ -393,12 +387,19 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
   <div class="chips-row" id="na-chips"></div>
   <!-- KPI cards for NA tab -->
   <div class="krow k4" id="naKRow"></div>
-  <div class="twocol">
-    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">สัดส่วน ปรับสรุปการ UPDATE</div>
-      <div class="leg" id="na-pie-leg"></div>
-      <div style="position:relative;height:165px;"><canvas id="cUpd"></canvas></div></div>
-    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">จำนวนตามสถานะ UPDATE</div>
-      <div class="plist" id="updProg"></div></div>
+  <div class="cgrid c3">
+    <div class="ccard"><div class="ctit">กอง <span class="chint">— คลิก Bar เพื่อ filter</span></div>
+      <div style="position:relative;height:195px;"><canvas id="cNDept"></canvas></div></div>
+    <div class="ccard"><div class="ctit">NEXT_CUSTCARE <span class="chint">— แสดงผลตามฟิลเตอร์</span></div>
+      <div class="plist" id="naNextProg"></div>
+      <div class="acc" id="na-ref-acc" style="margin-top:10px;">
+        <div class="acc-hd" onclick="document.getElementById('na-ref-acc').classList.toggle('open')">
+          <span>📖 อ้างอิง: สถานะปัจจุบัน → สถานะถัดไป</span><span class="acc-arrow">▶</span>
+        </div>
+        <div class="acc-body"><table class="acc-tbl"><thead><tr><th>#</th><th>สถานะปัจจุบัน (update)</th><th>สถานะถัดไป (next_custcare)</th><th>จำนวน</th></tr></thead><tbody id="na-ref-body"></tbody></table></div>
+      </div></div>
+    <div class="ccard"><div class="ctit">จำนวนตามสถานะ UPDATE <span class="chint">— แสดงผลตามฟิลเตอร์</span></div>
+      <div class="plist" id="naUpdProg"></div></div>
   </div>
   <div class="sec">
     <div class="ebar"><span class="elbl">📤 Export:</span>
@@ -1163,18 +1164,10 @@ function renNA(){
     <div class="khead"><div class="kicon">${k.i}</div><div class="klbl">${k.l}</div></div>
     <div class="kval">${k.v.toLocaleString()}</div><div class="ksub">${k.p}</div>
   </div>`).join('');
-  // Pie & progress — based on filtered data
-  const updCnt=cb(f,'update');
-  const sorted=Object.entries(updCnt).sort((a,b)=>b[1]-a[1]);
-  const total=f.length||1;
-  const labs=sorted.map(s=>s[0]),vals=sorted.map(s=>s[1]),cols=sorted.map(s=>UC[s[0]]||'#888');
-  CH.upd.data.labels=labs;CH.upd.data.datasets[0].data=vals;CH.upd.data.datasets[0].backgroundColor=cols;CH.upd.update();
-  document.getElementById('na-pie-leg').innerHTML=sorted.map(([u,c])=>
-    `<span class="li"><span class="ld" style="background:${UC[u]||'#888'}"></span>${u} ${c}</span>`).join('');
-  document.getElementById('updProg').innerHTML=sorted.map(([u,c])=>`
-    <div class="pi"><span class="plbl">${u}</span>
-    <div class="pbg"><div class="pf" style="width:${(c/total*100).toFixed(0)}%;background:${UC[u]||'#888'};"></div></div>
-    <span class="pc">${c}</span></div>`).join('');
+  CH.ndept.data.datasets[0].data=deps.map(x=>f.filter(r=>r.dept===x).length);
+  CH.ndept.data.datasets[0].backgroundColor=deps.map(x=>(!getV('na-dept')||getV('na-dept')===x)?DC[x]+'CC':DC[x]+'2A');
+  CH.ndept.update('none');
+  renNextList(f,'na');renUpdList(f,'na');
   // Table
   document.getElementById('naBody').innerHTML=f.map((x,i)=>`<tr>
     <td style="color:var(--t4);font-size:12px;">${i+1}</td>
@@ -1468,15 +1461,14 @@ function initCharts(){
       scales:{x:{ticks:{color:tc,font:{size:13,family:'Sarabun'}},grid:{color:gc}},y:{ticks:{color:ty,font:{size:11}},grid:{color:gc}}},
       onClick(e,els){if(!els.length)return;setV('ov-dept',deps[els[0].index]);ovDeptChange();},
       onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
-  CH.upd=new Chart(document.getElementById('cUpd'),{type:'doughnut',
-    data:{labels:[],datasets:[{data:[],backgroundColor:[],borderWidth:2,borderColor:'#fff'}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},animation:{duration:300},
-      onClick(e,els){
-        if(!els.length)return;
-        const u=CH.upd.data.labels[els[0].index];
-        const cur=getV('na-upd');
-        setV('na-upd',cur===u?'':u);renNA();
-      },onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
+  CH.ndept=new Chart(document.getElementById('cNDept'),{type:'bar',
+    data:{labels:deps,datasets:[{data:deps.map(d=>NA.filter(x=>x.dept===d).length),
+      backgroundColor:deps.map(d=>DC[d]+'CC'),borderWidth:0,borderRadius:7}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.parsed.y} รายการ`}}},
+      scales:{x:{ticks:{color:tc,font:{size:13,family:'Sarabun'}},grid:{color:gc}},y:{ticks:{color:ty,font:{size:11}},grid:{color:gc}}},
+      onClick(e,els){if(!els.length)return;setV('na-dept',deps[els[0].index]);naDeptChange();},
+      onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
   CH.ovnaUpd=new Chart(document.getElementById('cOvnaUpd'),{type:'doughnut',
     data:{labels:[],datasets:[{data:[],backgroundColor:[],borderWidth:2,borderColor:'#fff'}]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},animation:{duration:300},
@@ -1511,7 +1503,7 @@ function renRefTableFor(AF,bodyId){
   rows.push(`<tr style="background:#FEF2F2;"><td>12</td><td>ไม่ดำเนินการ</td><td><span style="color:var(--t4);">(หลากหลาย ดูคอลัมน์ "ปรับสรุปการ UPDATE")</span></td><td style="text-align:right;">${naRecs.length}</td></tr>`);
   document.getElementById(bodyId).innerHTML=rows.join('');
 }
-function renRefTable(){renRefTableFor(AF,'ov-ref-body');renRefTableFor(MNA,'mna-ref-body');}
+function renRefTable(){renRefTableFor(AF,'ov-ref-body');renRefTableFor(MNA,'mna-ref-body');renRefTableFor(NA,'na-ref-body');}
 function initDDs(){
   document.getElementById('tsPill').textContent=updateBannerText();
   updSel('ov-dept',uniq(AF,'dept'),'');updSel('ov-bp',uniq(AF,'bp'),'');updSel('ov-proj',uniq(AF,'proj'),'');
