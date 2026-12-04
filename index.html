@@ -327,8 +327,8 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
   <div class="chips-row" id="ovna-chips"></div>
   <div class="krow k4" id="ovnaKRow"></div>
   <div class="twocol">
-    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">สาขา <span class="chint">— คลิก Bar เพื่อ filter</span></div>
-      <div style="position:relative;height:230px;"><canvas id="cOvnaBP"></canvas></div></div>
+    <div class="ccard"><div class="ctit" style="margin-bottom:8px;">สาขา <span class="chint">— แสดงผลตามฟิลเตอร์</span></div>
+      <div class="plist" id="ovnaBPProg"></div></div>
     <div class="ccard"><div class="ctit" style="margin-bottom:8px;">จำนวนตามสถานะ UPDATE</div>
       <div class="plist" id="ovnaUpdProg"></div></div>
   </div>
@@ -1050,10 +1050,13 @@ function renOvNA(){
   const updCnt=cb(f,'update');
   const sorted=Object.entries(updCnt).sort((a,b)=>b[1]-a[1]);
   const total=f.length||1;
-  {const bpAll=uniq(ovnaBase(),'bp'),sb=getV('ovna-bp');
-   const bc=bpAll.map(x=>[x,f.filter(r=>r.bp===x).length]).sort((a,b)=>b[1]-a[1]);
-   CH.ovnaBP.data.labels=bc.map(s=>s[0]);CH.ovnaBP.data.datasets[0].data=bc.map(s=>s[1]);
-   CH.ovnaBP.data.datasets[0].backgroundColor=bc.map(s=>(!sb||sb===s[0])?'#D97706CC':'#D977062A');CH.ovnaBP.update('none');}
+  {const PAL=['#2563EB','#F59E0B','#10B981','#EF4444','#8B5CF6','#06B6D4','#EC4899','#84CC16','#F97316','#14B8A6','#6366F1','#A855F7'];
+   const bpAll=uniq(ovnaBase(),'bp');
+   const bc=bpAll.map((x,i)=>[x,f.filter(r=>r.bp===x).length,PAL[i%PAL.length]]).filter(s=>s[1]>0).sort((a,b)=>b[1]-a[1]);
+   document.getElementById('ovnaBPProg').innerHTML=bc.map(([u,c,col])=>`
+    <div class="pi"><span class="plbl">${u}</span>
+    <div class="pbg"><div class="pf" style="width:${(c/total*100).toFixed(0)}%;background:${col};"></div></div>
+    <span class="pc">${c}</span></div>`).join('')||'<span style="color:var(--t4);font-size:13px;font-style:italic;">ไม่มีรายการในชุดที่เลือก</span>';}
   document.getElementById('ovnaUpdProg').innerHTML=sorted.map(([u,c])=>`
     <div class="pi"><span class="plbl">${u}</span>
     <div class="pbg"><div class="pf" style="width:${(c/total*100).toFixed(0)}%;background:${UC[u]||'#888'};"></div></div>
@@ -1467,13 +1470,6 @@ function initCharts(){
       plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.parsed.y} รายการ`}}},
       scales:{x:{ticks:{color:tc,font:{size:13,family:'Sarabun'}},grid:{color:gc}},y:{ticks:{color:ty,font:{size:11}},grid:{color:gc}}},
       onClick(e,els){if(!els.length)return;setV('na-dept',deps[els[0].index]);naDeptChange();},
-      onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
-  CH.ovnaBP=new Chart(document.getElementById('cOvnaBP'),{type:'bar',
-    data:{labels:[],datasets:[{data:[],backgroundColor:[],borderWidth:0,borderRadius:5}]},
-    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.parsed.x} รายการ`}}},
-      scales:{x:{ticks:{color:ty,font:{size:11},precision:0},grid:{color:gc}},y:{ticks:{color:tc,font:{size:12,family:'Sarabun'}},grid:{display:false}}},
-      onClick(e,els){if(!els.length)return;const b=CH.ovnaBP.data.labels[els[0].index];setV('ovna-bp',getV('ovna-bp')===b?'':b);ovnaBPChange();},
       onHover(e,els){e.native.target.style.cursor=els.length?'pointer':'default';}}});
   CH.mdept=new Chart(document.getElementById('cMDept'),{type:'bar',
     data:{labels:deps,datasets:[{data:deps.map(d=>MNA.filter(x=>x.dept===d).length),
