@@ -357,6 +357,8 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
       <th class="ht">วันรอจัดหาผู้รับจ้าง</th><th class="ht">ช่วงวันรอจัดหาผู้รับจ้าง</th>
       <th class="ht" style="color:#DC2626;">วันค้างสถานะ</th><th class="ht" style="color:#B91C1C;">วันค้างสถานะซ่อมหลังสุด</th>
       <th class="ho">หมายเหตุ</th>
+      <th class="ht">วันออกหนังสือครั้งที่ 1</th><th class="ho">เลขที่หนังสือครั้งที่ 1</th>
+      <th class="ht">วันออกหนังสือครั้งที่ 2</th><th class="ho">เลขที่หนังสือครั้งที่ 2</th>
     </tr></thead><tbody id="ovnaBody"></tbody></table></div>
   </div>
 </div>
@@ -425,6 +427,8 @@ tr.grand td{background:#C8D9F5 !important;font-weight:700;color:#0F2B6F;border-t
       <th class="ht">วันรอจัดหาผู้รับจ้าง</th><th class="ht">ช่วงวันรอจัดหาผู้รับจ้าง</th>
       <th class="ht" style="color:#DC2626;">วันค้างสถานะ</th><th class="ht" style="color:#B91C1C;">วันค้างสถานะซ่อมหลังสุด</th>
       <th class="ho">หมายเหตุ</th>
+      <th class="ht">วันออกหนังสือครั้งที่ 1</th><th class="ho">เลขที่หนังสือครั้งที่ 1</th>
+      <th class="ht">วันออกหนังสือครั้งที่ 2</th><th class="ho">เลขที่หนังสือครั้งที่ 2</th>
     </tr></thead><tbody id="naBody"></tbody></table></div>
   </div>
   </div>
@@ -1089,6 +1093,10 @@ function renOvNA(){
     <td><span class="badge ${x.ck_aging09?'brd':'bgy'}">${x.ck_aging09||'—'}</span></td>
     <td style="text-align:right;font-weight:700;color:${x.days_lag>30?'#DC2626':x.days_lag>14?'#D97706':x.days_lag?'#059669':'var(--t4)'}">${x.days_lag||'—'}</td>${ckLagTd(x)}
     <td style="font-size:12px;max-width:180px;white-space:normal;vertical-align:top;">${x.note||'—'}</td>
+    <td style="font-size:12px;white-space:nowrap;">${x.send_date1||'—'}</td>
+    <td style="font-size:12px;white-space:nowrap;">${x.doc_no1||'—'}</td>
+    <td style="font-size:12px;white-space:nowrap;">${x.send_date2||'—'}</td>
+    <td style="font-size:12px;white-space:nowrap;">${x.doc_no2||'—'}</td>
     </tr>`).join('');
   // Summary pivot table (สรุปไม่ดำเนินการภาพรวม) — uses same filtered data
   const ovnaDeps=[...new Set(f.map(x=>x.dept))].sort();
@@ -1198,6 +1206,10 @@ function renNA(){
     <td><span class="badge ${x.ck_aging09?'brd':'bgy'}">${x.ck_aging09||'—'}</span></td>
     <td style="text-align:right;font-weight:700;color:${statusLagDays(x)>30?'#DC2626':statusLagDays(x)>14?'#D97706':statusLagDays(x)!==null?'#059669':'var(--t4)'}">${statusLagDays(x)!==null?statusLagDays(x):'—'}</td>${ckLagTd(x)}
     <td style="font-size:12px;max-width:180px;white-space:normal;vertical-align:top;">${x.note||'—'}</td>
+    <td style="font-size:12px;white-space:nowrap;">${x.send_date1||'—'}</td>
+    <td style="font-size:12px;white-space:nowrap;">${x.doc_no1||'—'}</td>
+    <td style="font-size:12px;white-space:nowrap;">${x.send_date2||'—'}</td>
+    <td style="font-size:12px;white-space:nowrap;">${x.doc_no2||'—'}</td>
     </tr>`).join('');
   // NP summary table (สรุปไม่ดำเนินการ) — uses same filtered data
   const npDeps=[...new Set(f.map(x=>x.dept))].sort();
